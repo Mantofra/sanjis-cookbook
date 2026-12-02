@@ -64,7 +64,7 @@ class RecipesService {
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);
 
-    if (!recipe) throw new AppError(404, 'Recipe not found');
+    if (!recipe) throw new AppError(404, 'Ricetta non trovata');
     return this.toRecipeDto(recipe, userId);
   }
 
@@ -86,7 +86,7 @@ class RecipesService {
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);
-    if (!recipe) throw new AppError(404, 'Recipe not found');
+    if (!recipe) throw new AppError(404, 'Ricetta non trovata');
     return this.toRecipeDto(recipe, userId);
   }
 
@@ -96,16 +96,17 @@ class RecipesService {
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);
 
-    if (!recipe) throw new AppError(404, 'Recipe not found');
+    if (!recipe) throw new AppError(404, 'Ricetta non trovata');
     return;
   }
 
   async shareRecipe(ownerId: string, recipeId: string, email: string): Promise<RecipeDto> {
     // Check ownership before looking up the email, so non-owners can't probe which emails exist.
     if (!(await RecipeModel.exists({ _id: recipeId, owner: ownerId })))
-      throw new AppError(404, 'Recipe not found');
+      throw new AppError(404, 'Ricetta non trovata');
     const targetUserId = await authService.getUserId(email);
-    if (targetUserId.toString() === ownerId) throw new AppError(400, 'Cannot share with owner');
+    if (targetUserId.toString() === ownerId)
+      throw new AppError(400, 'Non puoi condividere una ricetta con te stesso');
     const recipe = await RecipeModel.findOneAndUpdate(
       { _id: recipeId, owner: ownerId },
       { $addToSet: { sharedWith: targetUserId } },
@@ -117,7 +118,7 @@ class RecipesService {
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);
-    if (!recipe) throw new AppError(404, 'Recipe not found');
+    if (!recipe) throw new AppError(404, 'Ricetta non trovata');
     return this.toRecipeDto(recipe, ownerId);
   }
 
@@ -133,7 +134,7 @@ class RecipesService {
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);
-    if (!recipe) throw new AppError(404, 'Recipe not found');
+    if (!recipe) throw new AppError(404, 'Ricetta non trovata');
     return this.toRecipeDto(recipe, ownerId);
   }
 }

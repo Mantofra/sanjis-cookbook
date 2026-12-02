@@ -35,13 +35,13 @@ export class AuthService {
 
   async authenticate(email: string, password: string): Promise<UserDocument> {
     const user = await UserModel.findOne({ email }).select('+passwordHash');
-    if (!user) throw new AppError(401, 'Invalid email or password');
+    if (!user) throw new AppError(401, 'Email o password non validi');
 
     const match = await argon2.verify(user.passwordHash, password);
     if (match) {
       return user;
     } else {
-      throw new AppError(401, 'Invalid email or password');
+      throw new AppError(401, 'Email o password non validi');
     }
   }
 
@@ -54,13 +54,13 @@ export class AuthService {
 
   async me(userId: string): Promise<UserDocument> {
     const user = await UserModel.findById(userId);
-    if (!user) throw new AppError(401, 'User not found');
+    if (!user) throw new AppError(401, 'Utente non trovato');
     return user;
   }
 
   async getUserId(email: string): Promise<Types.ObjectId> {
     const user = await UserModel.findOne({ email });
-    if (!user) throw new AppError(404, 'No user with that email');
+    if (!user) throw new AppError(404, 'Nessun utente con questa email');
     return user._id;
   }
 }

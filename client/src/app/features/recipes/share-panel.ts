@@ -11,21 +11,23 @@ import { errorMessage } from '../../shared/error-message';
   selector: 'app-share-panel',
   template: `
     <section class="share" aria-labelledby="share-title">
-      <h3 id="share-title" class="share__title">Share this recipe</h3>
-      <p class="share__lede">People you add can read it and scale it, but not change it.</p>
+      <h3 id="share-title" class="share__title">Condividi questa ricetta</h3>
+      <p class="share__lede">
+        Chi aggiungi può leggerla e cambiare le porzioni, ma non modificarla.
+      </p>
 
       <form class="share__form" [formGroup]="form" (ngSubmit)="onShare()">
-        <label class="visually-hidden" for="share-email">Their email</label>
+        <label class="visually-hidden" for="share-email">La sua email</label>
         <input
           id="share-email"
           class="share__input"
           type="email"
-          placeholder="friend@example.com"
+          placeholder="amico@example.com"
           autocomplete="off"
           formControlName="email"
         />
         <button type="submit" class="btn btn--primary" [disabled]="email.invalid || busy()">
-          Share
+          Condividi
         </button>
       </form>
 
@@ -45,14 +47,14 @@ import { errorMessage } from '../../shared/error-message';
               type="button"
               class="btn btn--quiet"
               [disabled]="busy()"
-              [attr.aria-label]="'Stop sharing with ' + person.displayName"
+              [attr.aria-label]="'Rimuovi condivisione con ' + person.displayName"
               (click)="onUnshare(person.id)"
             >
-              Remove
+              Rimuovi
             </button>
           </li>
         } @empty {
-          <li class="share__empty">Only you can see this recipe.</li>
+          <li class="share__empty">Solo tu puoi vedere questa ricetta.</li>
         }
       </ul>
     </section>

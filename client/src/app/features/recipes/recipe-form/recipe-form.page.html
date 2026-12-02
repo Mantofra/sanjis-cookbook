@@ -1,28 +1,28 @@
 <section class="page form-page">
   <a class="back" [routerLink]="isEdit() ? ['/recipes', id()] : ['/recipes']">
-    ← {{ isEdit() ? 'Back to recipe' : 'My recipes' }}
+    ← {{ isEdit() ? 'Torna alla ricetta' : 'Le mie ricette' }}
   </a>
 
-  <h2 class="form-page__title">{{ isEdit() ? 'Edit recipe' : 'New recipe' }}</h2>
+  <h2 class="form-page__title">{{ isEdit() ? 'Modifica ricetta' : 'Nuova ricetta' }}</h2>
 
   @if (loading()) {
-    <p class="status">Loading recipe…</p>
+    <p class="status">Caricamento…</p>
   } @else if (loadError()) {
     <p class="status status--error">{{ loadError() }}</p>
   } @else {
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <div class="sheet">
         <div class="field">
-          <label for="title">Title</label>
+          <label for="title">Titolo</label>
           <input
             id="title"
             type="text"
             formControlName="title"
             maxlength="120"
-            placeholder="Grandma's lasagne"
+            placeholder="Le lasagne della nonna"
           />
           @if (form.controls.title.touched && form.controls.title.hasError('required')) {
-            <p class="field__error">Give the recipe a title.</p>
+            <p class="field__error">Dai un titolo alla ricetta.</p>
           }
           @for (msg of serverDetails()['title']; track msg) {
             <p class="field__error">{{ msg }}</p>
@@ -30,13 +30,13 @@
         </div>
 
         <div class="field">
-          <label for="description">Description <span class="optional">optional</span></label>
+          <label for="description">Descrizione <span class="optional">facoltativo</span></label>
           <textarea
             id="description"
             rows="3"
             formControlName="description"
             maxlength="2000"
-            placeholder="Where it comes from, when you make it, what to serve it with."
+            placeholder="Da dove viene, quando la fai, con cosa la servi."
           ></textarea>
           @for (msg of serverDetails()['description']; track msg) {
             <p class="field__error">{{ msg }}</p>
@@ -45,10 +45,10 @@
 
         <div class="field-row">
           <div class="field">
-            <label for="servings">Servings</label>
+            <label for="servings">Porzioni</label>
             <input id="servings" type="number" min="1" step="1" formControlName="servings" />
             @if (form.controls.servings.touched && form.controls.servings.invalid) {
-              <p class="field__error">At least 1 serving.</p>
+              <p class="field__error">Almeno 1 porzione.</p>
             }
             @for (msg of serverDetails()['servings']; track msg) {
               <p class="field__error">{{ msg }}</p>
@@ -56,7 +56,9 @@
           </div>
 
           <div class="field">
-            <label for="prepMinutes">Prep, min <span class="optional">optional</span></label>
+            <label for="prepMinutes"
+              >Preparazione (min) <span class="optional">facoltativo</span></label
+            >
             <input id="prepMinutes" type="number" min="0" step="1" formControlName="prepMinutes" />
             @for (msg of serverDetails()['prepMinutes']; track msg) {
               <p class="field__error">{{ msg }}</p>
@@ -64,7 +66,7 @@
           </div>
 
           <div class="field">
-            <label for="cookMinutes">Cook, min <span class="optional">optional</span></label>
+            <label for="cookMinutes">Cottura (min) <span class="optional">facoltativo</span></label>
             <input id="cookMinutes" type="number" min="0" step="1" formControlName="cookMinutes" />
             @for (msg of serverDetails()['cookMinutes']; track msg) {
               <p class="field__error">{{ msg }}</p>
@@ -73,14 +75,14 @@
         </div>
 
         <div class="field">
-          <label for="tags">Tags <span class="optional">optional</span></label>
+          <label for="tags">Tag <span class="optional">facoltativo</span></label>
           <input
             id="tags"
             type="text"
             formControlName="tags"
-            placeholder="pasta, vegetarian, quick"
+            placeholder="pasta, vegetariano, veloce"
           />
-          <p class="field__hint">Separate tags with commas.</p>
+          <p class="field__hint">Separa i tag con le virgole.</p>
           @for (msg of serverDetails()['tags']; track msg) {
             <p class="field__error">{{ msg }}</p>
           }
@@ -88,11 +90,11 @@
       </div>
 
       <fieldset class="sheet group" formArrayName="ingredients">
-        <legend class="group__title">Ingredients</legend>
+        <legend class="group__title">Ingredienti</legend>
 
         @if (ingredients.length) {
           <div class="group__labels" aria-hidden="true">
-            <span>Qty</span><span>Unit</span><span>Ingredient</span>
+            <span>Q.tà</span><span>Unità</span><span>Ingrediente</span>
           </div>
         }
 
@@ -104,32 +106,32 @@
               step="any"
               formControlName="quantity"
               placeholder="200"
-              [attr.aria-label]="'Ingredient ' + (i + 1) + ' quantity'"
+              [attr.aria-label]="'Quantità ingrediente ' + (i + 1)"
             />
             <input
               type="text"
               formControlName="unit"
               placeholder="g"
-              [attr.aria-label]="'Ingredient ' + (i + 1) + ' unit'"
+              [attr.aria-label]="'Unità ingrediente ' + (i + 1)"
             />
             <input
               type="text"
               class="row__name"
               formControlName="name"
               placeholder="spaghetti"
-              [attr.aria-label]="'Ingredient ' + (i + 1) + ' name'"
+              [attr.aria-label]="'Nome ingrediente ' + (i + 1)"
             />
             <button
               type="button"
               class="btn btn--quiet row__remove"
               (click)="removeIngredient(i)"
-              [attr.aria-label]="'Remove ingredient ' + (i + 1)"
+              [attr.aria-label]="'Rimuovi ingrediente ' + (i + 1)"
             >
               ✕
             </button>
           </div>
         } @empty {
-          <p class="field__hint">No ingredients yet.</p>
+          <p class="field__hint">Ancora nessun ingrediente.</p>
         }
 
         @for (msg of serverDetails()['ingredients']; track msg) {
@@ -137,12 +139,12 @@
         }
 
         <button type="button" class="btn group__add" (click)="addIngredient()">
-          + Add ingredient
+          + Aggiungi ingrediente
         </button>
       </fieldset>
 
       <fieldset class="sheet group" formArrayName="steps">
-        <legend class="group__title">Method</legend>
+        <legend class="group__title">Procedimento</legend>
 
         @for (step of steps.controls; track step; let i = $index) {
           <div class="row row--step">
@@ -150,27 +152,29 @@
             <textarea
               rows="2"
               [formControlName]="i"
-              [attr.aria-label]="'Step ' + (i + 1)"
-              placeholder="Describe this step."
+              [attr.aria-label]="'Passaggio ' + (i + 1)"
+              placeholder="Descrivi questo passaggio."
             ></textarea>
             <button
               type="button"
               class="btn btn--quiet row__remove"
               (click)="removeStep(i)"
-              [attr.aria-label]="'Remove step ' + (i + 1)"
+              [attr.aria-label]="'Rimuovi passaggio ' + (i + 1)"
             >
               ✕
             </button>
           </div>
         } @empty {
-          <p class="field__hint">No steps yet.</p>
+          <p class="field__hint">Ancora nessun passaggio.</p>
         }
 
         @for (msg of serverDetails()['steps']; track msg) {
           <p class="field__error">{{ msg }}</p>
         }
 
-        <button type="button" class="btn group__add" (click)="addStep()">+ Add step</button>
+        <button type="button" class="btn group__add" (click)="addStep()">
+          + Aggiungi passaggio
+        </button>
       </fieldset>
 
       @if (serverError()) {
@@ -178,9 +182,9 @@
       }
 
       <div class="actions">
-        <a class="btn" [routerLink]="isEdit() ? ['/recipes', id()] : ['/recipes']">Cancel</a>
+        <a class="btn" [routerLink]="isEdit() ? ['/recipes', id()] : ['/recipes']">Annulla</a>
         <button type="submit" class="btn btn--primary" [disabled]="form.invalid || submitting()">
-          {{ isEdit() ? 'Save changes' : 'Create recipe' }}
+          {{ isEdit() ? 'Salva' : 'Crea ricetta' }}
         </button>
       </div>
     </form>

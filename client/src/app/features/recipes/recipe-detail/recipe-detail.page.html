@@ -1,20 +1,20 @@
 <article class="page">
-  <!-- Owned recipes live in "My recipes", everything else in "Shared with me". -->
+  <!-- Owned recipes live in "Le mie ricette", everything else in "Condivise con me". -->
   <a
     class="back"
     routerLink="/recipes"
     [queryParams]="recipe()?.isOwner === false ? { scope: 'shared' } : null"
   >
-    ← {{ recipe()?.isOwner === false ? 'Shared with me' : 'My recipes' }}
+    ← {{ recipe()?.isOwner === false ? 'Condivise con me' : 'Le mie ricette' }}
   </a>
 
   @if (loading()) {
-    <p class="status">Loading recipe…</p>
+    <p class="status">Caricamento…</p>
   } @else if (notFound()) {
     <div class="missing">
-      <h2 class="missing__title">This recipe isn't here</h2>
-      <p class="missing__text">It may have been deleted, or it hasn't been shared with you.</p>
-      <a class="btn" routerLink="/recipes">Go to my recipes</a>
+      <h2 class="missing__title">Ricetta non trovata</h2>
+      <p class="missing__text">Forse è stata eliminata, oppure non è condivisa con te.</p>
+      <a class="btn" routerLink="/recipes">Vai alle mie ricette</a>
     </div>
   } @else if (error()) {
     <p class="status status--error">{{ error() }}</p>
@@ -22,7 +22,7 @@
     <header class="hero">
       <div class="hero__text">
         @if (!recipe.isOwner) {
-          <p class="hero__shared">Shared by {{ recipe.owner.displayName }}</p>
+          <p class="hero__shared">Condivisa da {{ recipe.owner.displayName }}</p>
         }
         <h2 class="hero__title">{{ recipe.title }}</h2>
 
@@ -41,14 +41,14 @@
 
       @if (recipe.isOwner) {
         <div class="hero__actions">
-          <a class="btn" [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+          <a class="btn" [routerLink]="['/recipes', recipe.id, 'edit']">Modifica</a>
           <button
             type="button"
             class="btn btn--danger"
             [disabled]="deleting()"
             (click)="onDelete()"
           >
-            Delete
+            Elimina
           </button>
         </div>
       }
@@ -56,12 +56,12 @@
 
     <dl class="facts">
       <div class="facts__item facts__item--servings">
-        <dt><label for="servings">Serves</label></dt>
+        <dt><label for="servings">Porzioni</label></dt>
         <dd class="servings">
           <button
             type="button"
             class="servings__step"
-            aria-label="Fewer servings"
+            aria-label="Meno porzioni"
             [disabled]="chosenServings() <= 1"
             (click)="chosenServings.set(chosenServings() - 1)"
           >
@@ -82,7 +82,7 @@
           <button
             type="button"
             class="servings__step"
-            aria-label="More servings"
+            aria-label="Più porzioni"
             (click)="chosenServings.set(chosenServings() + 1)"
           >
             +
@@ -93,20 +93,20 @@
               class="servings__reset"
               (click)="chosenServings.set(recipe.servings)"
             >
-              Back to {{ recipe.servings }}
+              Torna a {{ recipe.servings }}
             </button>
           }
         </dd>
       </div>
       @if (recipe.prepMinutes !== undefined) {
         <div class="facts__item">
-          <dt>Prep</dt>
+          <dt>Preparazione</dt>
           <dd>{{ recipe.prepMinutes }} min</dd>
         </div>
       }
       @if (recipe.cookMinutes !== undefined) {
         <div class="facts__item">
-          <dt>Cook</dt>
+          <dt>Cottura</dt>
           <dd>{{ recipe.cookMinutes }} min</dd>
         </div>
       }
@@ -114,7 +114,7 @@
 
     <div class="body">
       <section class="ingredients" aria-labelledby="ingredients-title">
-        <h3 id="ingredients-title" class="section-title">Ingredients</h3>
+        <h3 id="ingredients-title" class="section-title">Ingredienti</h3>
         <ul class="ingredients__list">
           @for (ingredient of scaledIngredients(); track $index) {
             <li class="ingredients__item">
@@ -129,18 +129,18 @@
               <span class="ingredients__name">{{ ingredient.name }}</span>
             </li>
           } @empty {
-            <li class="muted">No ingredients listed.</li>
+            <li class="muted">Nessun ingrediente.</li>
           }
         </ul>
       </section>
 
       <section class="method" aria-labelledby="method-title">
-        <h3 id="method-title" class="section-title">Method</h3>
+        <h3 id="method-title" class="section-title">Procedimento</h3>
         <ol class="method__steps">
           @for (step of recipe.steps; track $index) {
             <li class="method__step">{{ step }}</li>
           } @empty {
-            <li class="muted">No steps written yet.</li>
+            <li class="muted">Nessun passaggio.</li>
           }
         </ol>
       </section>

@@ -74,7 +74,7 @@ describe('POST /api/recipes/:id/shares', () => {
     const res = await share(alice, recipeId, 'nobody@example.com');
 
     expect(res.status).toBe(404);
-    expect(res.body.error.message).toBe('No user with that email');
+    expect(res.body.error.message).toBe('Nessun utente con questa email');
   });
 
   it('returns 400 when Alice shares with herself', async () => {
@@ -83,6 +83,7 @@ describe('POST /api/recipes/:id/shares', () => {
     const res = await share(alice, recipeId, 'alice@example.com');
 
     expect(res.status).toBe(400);
+    expect(res.body.error.message).toBe('Non puoi condividere una ricetta con te stesso');
   });
 
   it('does not duplicate Bob when shared twice', async () => {

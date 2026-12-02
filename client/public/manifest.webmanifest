@@ -1,7 +1,7 @@
 {
   "name": "Sanji's Cookbook",
   "short_name": "Cookbook",
-  "description": "Your recipes, in the kitchen.",
+  "description": "Le tue ricette, in cucina.",
   "display": "standalone",
   "scope": "/",
   "start_url": "/recipes",

@@ -8,11 +8,11 @@ import { z } from 'zod';
 import { errorHandler } from '../src/middleware/error-handler.js';
 
 describe('GET /api/does-not-exist', () => {
-  it('returns 404 with {message: Not found}', async () => {
+  it('returns 404 with {message: Non trovato}', async () => {
     const res = await request(createApp()).get('/api/does-not-exist');
 
     expect(res.status).toBe(404);
-    expect(res.body.error.message).toEqual('Not found');
+    expect(res.body.error.message).toEqual('Non trovato');
   });
 });
 
@@ -67,7 +67,7 @@ describe('GET /crash', () => {
     const res = await request(app).get('/crash');
 
     expect(res.status).toBe(500);
-    expect(res.body.error.message).equals('Something went wrong');
+    expect(res.body.error.message).equals('Qualcosa è andato storto');
     expect(res.text).not.toContain('secret');
   });
 });

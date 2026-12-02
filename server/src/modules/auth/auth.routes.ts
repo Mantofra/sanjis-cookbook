@@ -13,7 +13,7 @@ export function createAuthRouter(): Router {
     limit: 10,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    handler: (_req, _res, next) => next(new AppError(429, 'Too many attempts, try again later')),
+    handler: (_req, _res, next) => next(new AppError(429, 'Troppi tentativi, riprova più tardi')),
   });
 
   router.get('/me', requireAuth, me);

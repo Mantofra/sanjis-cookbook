@@ -35,7 +35,7 @@ export class QuantityPipe implements PipeTransform {
       return (whole === 0 ? '' : whole.toString()) + closest.glyph;
     }
 
-    // Rule 4: up to 2 decimals; Number() drops trailing zeros ("1.50" → 1.5)
-    return Number(value.toFixed(2)).toString();
+    // Rule 4: up to 2 decimals, Italian decimal comma; Number() drops trailing zeros ("1.50" → 1.5)
+    return Number(value.toFixed(2)).toString().replace('.', ',');
   }
 }

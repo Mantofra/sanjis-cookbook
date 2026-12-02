@@ -5,7 +5,7 @@ import { config } from '../config.js';
 
 export const requireAuth: RequestHandler = (req: Request, res, next) => {
   const token = req.cookies.token;
-  if (!token) throw new AppError(401, 'Not authenticated');
+  if (!token) throw new AppError(401, 'Non autenticato');
 
   try {
     const payload = jwt.verify(token, config.jwtSecret);
@@ -15,6 +15,6 @@ export const requireAuth: RequestHandler = (req: Request, res, next) => {
     req.userId = payload.sub;
     next();
   } catch {
-    throw new AppError(401, 'Not authenticated');
+    throw new AppError(401, 'Non autenticato');
   }
 };
