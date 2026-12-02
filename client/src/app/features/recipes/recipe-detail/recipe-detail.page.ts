@@ -44,7 +44,7 @@ export class RecipeDetailPage implements OnInit {
 
   public onDelete(): void {
     const recipe = this.recipe();
-    if (!recipe || !confirm(`Delete "${recipe.title}"? This cannot be undone.`)) return;
+    if (!recipe || !confirm(`Eliminare "${recipe.title}"? Non potrai annullare.`)) return;
 
     this.deleting.set(true);
     this._recipesService.remove(recipe.id).subscribe({

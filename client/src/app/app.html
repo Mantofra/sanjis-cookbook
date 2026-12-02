@@ -10,7 +10,7 @@
     @if (auth.currentUser(); as user) {
       <div class="masthead__user">
         <span class="masthead__name">{{ user.displayName }}</span>
-        <button type="button" class="masthead__logout" (click)="onLogout()">Log out</button>
+        <button type="button" class="masthead__logout" (click)="onLogout()">Esci</button>
       </div>
       @if (logoutError(); as error) {
         <p class="masthead__error" role="alert">{{ error }}</p>

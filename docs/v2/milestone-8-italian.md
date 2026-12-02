@@ -96,16 +96,16 @@ signatures; only the text changes.
 every template under `client/src/app/features/`, `share-panel.ts`, `recipe-detail.page.ts` (the delete
 `confirm`)
 
-- [ ] `index.html`: `lang="it"`. Manifest: `description` → `"Le tue ricette, in cucina."`.
-- [ ] Translate every visible string, page by page: header (`app.html`), login, register, list (both
+- [x] `index.html`: `lang="it"`. Manifest: `description` → `"Le tue ricette, in cucina."`.
+- [x] Translate every visible string, page by page: header (`app.html`), login, register, list (both
       tabs and both empty states), detail (incl. not-found and the delete confirm), form (labels,
       placeholders, "facoltativo", validation messages, buttons), share panel. Glossary words exactly.
-- [ ] **Verify (Review focus 1 & 2):** `npm start` and walk every state in Review focus 1, plus: form with
+- [x] **Verify (Review focus 1 & 2):** `npm start` and walk every state in Review focus 1, plus: form with
       every field empty and submitted, register with a short password, login with a wrong password, share
       with your own email. Nothing in English except "Sanji's Cookbook", "Email", "Password", "Tag".
-- [ ] **Verify offline:** production build, open a recipe, DevTools → Offline, try to save → the Italian
+- [x] **Verify offline:** production build, open a recipe, DevTools → Offline, try to save → the Italian
       offline message.
-- [ ] **Check yourself:** Why does `lang="it"` matter if every word is already Italian?
-- [ ] Commit: `feat(client): italian interface`
+- [x] **Check yourself:** Why does `lang="it"` matter if every word is already Italian?
+- [x] Commit: `feat(client): italian interface`
 - [ ] **Ship it:** lint/format/test/build, PR, CI green, merge, wait for Render. On the phone, the
       installed app shows Italian after two restarts (milestone 7's update behaviour). 🎉

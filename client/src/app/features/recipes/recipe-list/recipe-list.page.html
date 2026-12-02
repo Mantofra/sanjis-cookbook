@@ -1,13 +1,13 @@
 <section class="page">
   <header class="list-head">
-    <nav class="tabs" aria-label="Recipe lists">
+    <nav class="tabs" aria-label="Elenchi di ricette">
       <a
         class="tabs__tab"
         routerLink="/recipes"
         [class.tabs__tab--active]="activeScope() === 'mine'"
         [attr.aria-current]="activeScope() === 'mine' ? 'page' : null"
       >
-        My recipes
+        Le mie ricette
       </a>
       <a
         class="tabs__tab"
@@ -16,15 +16,15 @@
         [class.tabs__tab--active]="activeScope() === 'shared'"
         [attr.aria-current]="activeScope() === 'shared' ? 'page' : null"
       >
-        Shared with me
+        Condivise con me
       </a>
     </nav>
 
-    <a class="btn btn--primary" routerLink="/recipes/new">New recipe</a>
+    <a class="btn btn--primary" routerLink="/recipes/new">Nuova ricetta</a>
   </header>
 
   @if (loading()) {
-    <p class="status">Loading recipes…</p>
+    <p class="status">Caricamento…</p>
   } @else if (error()) {
     <p class="status status--error">{{ error() }}</p>
   } @else {
@@ -35,7 +35,7 @@
             <h3 class="card__title">{{ recipe.title }}</h3>
 
             @if (!recipe.isOwner) {
-              <p class="card__owner">by {{ recipe.owner.displayName }}</p>
+              <p class="card__owner">di {{ recipe.owner.displayName }}</p>
             }
 
             @if (recipe.description) {
@@ -52,7 +52,7 @@
               }
 
               <p class="card__facts">
-                <span>Serves {{ recipe.servings }}</span>
+                <span>Porzioni: {{ recipe.servings }}</span>
                 @if (recipe.prepMinutes || recipe.cookMinutes) {
                   <span>{{ (recipe.prepMinutes ?? 0) + (recipe.cookMinutes ?? 0) }} min</span>
                 }
@@ -63,14 +63,14 @@
       } @empty {
         <li class="empty">
           @if (activeScope() === 'shared') {
-            <h3 class="empty__title">Nothing shared with you yet</h3>
+            <h3 class="empty__title">Ancora nessuna ricetta condivisa con te</h3>
             <p class="empty__text">
-              When a friend shares a recipe with your email, it shows up here.
+              Quando un amico condivide una ricetta con la tua email, la trovi qui.
             </p>
           } @else {
-            <h3 class="empty__title">Your cookbook is empty</h3>
-            <p class="empty__text">Write down the first dish you know by heart.</p>
-            <a class="btn btn--primary" routerLink="/recipes/new">Add a recipe</a>
+            <h3 class="empty__title">Il tuo ricettario è vuoto</h3>
+            <p class="empty__text">Scrivi il primo piatto che sai fare a memoria.</p>
+            <a class="btn btn--primary" routerLink="/recipes/new">Aggiungi una ricetta</a>
           }
         </li>
       }
