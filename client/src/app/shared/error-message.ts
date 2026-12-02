@@ -1,10 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
-const GENERIC = 'Something went wrong. Please try again.';
+const GENERIC = 'Qualcosa è andato storto. Riprova.';
 
 export function errorMessage(err: unknown): string {
   if (!(err instanceof HttpErrorResponse)) return GENERIC;
 
-  if (err.status === 0) return "You're offline — this needs a connection.";
+  if (err.status === 0) return 'Sei offline: serve una connessione.';
 
   if (!err.error?.error?.message) return GENERIC;
 

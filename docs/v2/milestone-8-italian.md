@@ -79,16 +79,16 @@ Branch: `feat/italian`.
 **Interfaces — consumes/produces:** `errorMessage(err: unknown): string` and `QuantityPipe` keep their
 signatures; only the text changes.
 
-- [ ] Tests first, in `error-message.spec.ts`: status 0 → `'Sei offline: serve una connessione.'`;
+- [x] Tests first, in `error-message.spec.ts`: status 0 → `'Sei offline: serve una connessione.'`;
       the generic cases → `'Qualcosa è andato storto. Riprova.'`; server message case uses
       `'Ricetta non trovata'`.
-- [ ] Tests first, in `quantity.pipe.spec.ts` (Review focus 3): `1.25` → `'1¼'` (fraction, unchanged);
+- [x] Tests first, in `quantity.pipe.spec.ts` (Review focus 3): `1.25` → `'1¼'` (fraction, unchanged);
       `1.4` → `'1,4'`; `0.15` → `'0,15'`; `2.5` → `'2½'`; `12.4` → `'12'`. Update any existing expectation
       that had a dot. Run `npm test -w client` → they fail.
-- [ ] Change the two constants in `error-message.ts` and make the decimal branch of `QuantityPipe` use a
+- [x] Change the two constants in `error-message.ts` and make the decimal branch of `QuantityPipe` use a
       comma.
-- [ ] Run `npm test -w client` → green.
-- [ ] Commit: `feat(client): italian error and quantity formatting`
+- [x] Run `npm test -w client` → green.
+- [x] Commit: `feat(client): italian error and quantity formatting`
 
 ### Task 8.3: Every page in Italian, then ship
 

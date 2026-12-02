@@ -1,8 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { errorMessage } from './error-message';
 
-const OFFLINE = "You're offline — this needs a connection.";
-const GENERIC = 'Something went wrong. Please try again.';
+const OFFLINE = 'Sei offline: serve una connessione.';
+const GENERIC = 'Qualcosa è andato storto. Riprova.';
 
 describe('errorMessage', () => {
   it('returns the offline message when the request never reached the server (status 0)', () => {
@@ -12,10 +12,10 @@ describe('errorMessage', () => {
   it("returns the server's message from a { error: { message } } body", () => {
     const err = new HttpErrorResponse({
       status: 404,
-      error: { error: { message: 'Recipe not found' } },
+      error: { error: { message: 'Ricetta non trovata' } },
     });
 
-    expect(errorMessage(err)).toBe('Recipe not found');
+    expect(errorMessage(err)).toBe('Ricetta non trovata');
   });
 
   it("returns the server's message whatever the status (e.g. 401)", () => {
