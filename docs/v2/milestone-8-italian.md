@@ -107,5 +107,5 @@ every template under `client/src/app/features/`, `share-panel.ts`, `recipe-detai
       offline message.
 - [x] **Check yourself:** Why does `lang="it"` matter if every word is already Italian?
 - [x] Commit: `feat(client): italian interface`
-- [ ] **Ship it:** lint/format/test/build, PR, CI green, merge, wait for Render. On the phone, the
+- [x] **Ship it:** lint/format/test/build, PR, CI green, merge, wait for Render. On the phone, the
       installed app shows Italian after two restarts (milestone 7's update behaviour). 🎉
