@@ -7,6 +7,7 @@ import { AppError } from './errors/app-error.js';
 import { errorHandler } from './middleware/error-handler.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createRecipesRouter } from './modules/recipes/recipes.routes.js';
+import { z } from 'zod';
 
 // Angular build output. Works from both server/src and server/dist (each is one level inside server/).
 const clientDir = path.resolve(
@@ -18,6 +19,8 @@ const clientDir = path.resolve(
   'client',
   'browser',
 );
+
+z.config(z.locales.it());
 
 export function createApp() {
   const app = express();
@@ -49,7 +52,7 @@ export function createApp() {
     res.status(200).json({ ok: true });
   });
   app.use('/api', (_req, _res, next) => {
-    next(new AppError(404, 'Not found'));
+    next(new AppError(404, 'Non trovato'));
   });
 
   if (config.isProd) {

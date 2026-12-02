@@ -10,7 +10,7 @@ export function validate(schema: z.ZodType): RequestHandler {
       next();
     } else {
       const details = z.flattenError(result.error).fieldErrors;
-      next(new AppError(400, 'Invalid request', details));
+      next(new AppError(400, 'Richiesta non valida', details));
       return;
     }
   };

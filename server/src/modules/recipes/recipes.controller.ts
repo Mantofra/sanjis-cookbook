@@ -17,7 +17,7 @@ export const getRecipe = async (req: Request<{ id: string }>, res: Response) => 
 export const listRecipes = async (req: Request, res: Response) => {
   const result = listRecipesQuerySchema.safeParse(req.query);
   if (!result.success)
-    throw new AppError(400, 'Invalid query', z.flattenError(result.error).fieldErrors);
+    throw new AppError(400, 'Parametri non validi', z.flattenError(result.error).fieldErrors);
 
   const recipes = await recipesService.listRecipes(req.userId!, result.data.scope);
   res.status(200).json(recipes);

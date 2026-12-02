@@ -170,7 +170,7 @@ describe('GET /api/recipes/:id', () => {
       .set('Cookie', otherCookie);
 
     expect(res.status).toBe(404);
-    expect(res.body.error.message).toBe('Recipe not found');
+    expect(res.body.error.message).toBe('Ricetta non trovata');
   });
 
   it('returns 404 for an id that is not a valid ObjectId', async () => {

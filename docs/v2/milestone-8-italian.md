@@ -56,20 +56,20 @@ Branch: `feat/italian`.
 | Cannot share with owner            | Non puoi condividere una ricetta con te stesso |
 | Too many attempts, try again later | Troppi tentativi, riprova più tardi            |
 
-- [ ] Tests first: change every expected message in `errors.test.ts`, `auth.test.ts`, `sharing.test.ts`,
+- [x] Tests first: change every expected message in `errors.test.ts`, `auth.test.ts`, `sharing.test.ts`,
       `recipes.test.ts` to the Italian one (search the folder for `message` to find them all). Run
       `npm test -w server` → they fail.
-- [ ] New test in `auth.test.ts`: register with `password: 'abc'` → 400, `error.message` is
+- [x] New test in `auth.test.ts`: register with `password: 'abc'` → 400, `error.message` is
       `'Richiesta non valida'` and `error.details.password[0]` is a string that does **not** contain
       `'Too small'` (don't pin zod's exact Italian wording — it can change between zod versions).
-- [ ] New test in `auth.test.ts` (Review focus 4): register the same email twice → second is 409 with
+- [x] New test in `auth.test.ts` (Review focus 4): register the same email twice → second is 409 with
       `'Esiste già'`.
-- [ ] Replace every message in the table. In `app.ts`, call `z.config(z.locales.it())` once at module
+- [x] Replace every message in the table. In `app.ts`, call `z.config(z.locales.it())` once at module
       level (outside `createApp`), so it runs before any request and the tests get it too.
-- [ ] Run `npm test -w server` → all green. `grep -rn "AppError(\|message:" server/src` shows no English.
-- [ ] **Check yourself:** Why put `z.config` at module level in `app.ts` instead of in `server.ts`? What
+- [x] Run `npm test -w server` → all green. `grep -rn "AppError(\|message:" server/src` shows no English.
+- [x] **Check yourself:** Why put `z.config` at module level in `app.ts` instead of in `server.ts`? What
       would the tests show if you put it in `server.ts`?
-- [ ] Commit: `feat(server): italian error messages`
+- [x] Commit: `feat(server): italian error messages`
 
 ### Task 8.2: Shared client helpers in Italian
 

@@ -1,7 +1,7 @@
+import type { Express } from 'express';
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { Express } from 'express';
 import { createApp } from '../src/app.js';
 import { UserModel } from '../src/modules/users/user.model.js';
 import { registerAndGetCookie } from './helpers.js';
@@ -78,6 +78,23 @@ describe('POST /api/auth/register', () => {
     expect(user!.passwordHash).not.toBe(validBody.password);
     expect(user!.passwordHash.startsWith('$argon2')).toBe(true);
   });
+
+  it('returns 400 with password "abc"', async () => {
+    const res = await register({ email: validBody.email, password: 'abc' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.message).toBe('Richiesta non valida');
+    expect(res.body.error.details.password[0]).toBeTypeOf('string');
+    expect(res.body.error.details.password[0]).not.toContain('Too small');
+  });
+
+  it('returns 409 when trying to register with the same email twice', async () => {
+    await register(validBody);
+    const res = await register(validBody);
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.message).toBe('Esiste già');
+  });
 });
 
 const login = (body: object) =>
@@ -113,14 +130,14 @@ describe('POST /api/auth/login', () => {
     const res = await login({ email: validBody.email, password: 'wrong-password' });
 
     expect(res.status).toBe(401);
-    expect(res.body.error.message).toBe('Invalid email or password');
+    expect(res.body.error.message).toBe('Email o password non validi');
   });
 
   it('returns 401 with the same message for an unknown email', async () => {
     const res = await login({ email: 'nobody@example.com', password: validBody.password });
 
     expect(res.status).toBe(401);
-    expect(res.body.error.message).toBe('Invalid email or password');
+    expect(res.body.error.message).toBe('Email o password non validi');
   });
 });
 
@@ -139,7 +156,7 @@ describe('GET /api/auth/me', () => {
     const res = await request(app).get('/api/auth/me');
 
     expect(res.status).toBe(401);
-    expect(res.body.error.message).toBe('Not authenticated');
+    expect(res.body.error.message).toBe('Non autenticato');
   });
 
   it('returns 401 with a garbage token', async () => {
