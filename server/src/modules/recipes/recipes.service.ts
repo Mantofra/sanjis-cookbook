@@ -1,5 +1,6 @@
 import { AppError } from '../../errors/app-error.js';
 import authService from '../auth/auth.service.js';
+import { normalizeCategories } from '../categories/categories.js';
 import {
   OwnerRef,
   PopulatedRecipeDocument,
@@ -7,7 +8,7 @@ import {
   RecipeModel,
   SharedUserRef,
 } from './recipe.model.js';
-import { RecipeDto, RecipeInput } from './recipes.schemas.js';
+import { RecipeDto, RecipeInput, RecipeUpdate } from './recipes.schemas.js';
 
 class RecipesService {
   toRecipeDto(doc: PopulatedRecipeDocument, userId: string): RecipeDto {
@@ -16,6 +17,7 @@ class RecipesService {
     return {
       id: doc._id.toString(),
       title: doc.title,
+      categories: doc.categories ?? [],
       description: doc.description ?? '',
       servings: doc.servings,
       prepMinutes: doc.prepMinutes,
@@ -47,7 +49,11 @@ class RecipesService {
   }
 
   async createRecipe(userId: string, input: RecipeInput): Promise<RecipeDto> {
-    const recipe = await RecipeModel.create({ ...input, owner: userId });
+    const recipe = await RecipeModel.create({
+      ...input,
+      categories: normalizeCategories(input.categories),
+      owner: userId,
+    });
     const populated = await recipe.populate<{
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
@@ -78,11 +84,19 @@ class RecipesService {
     return recipes.map((recipe) => this.toRecipeDto(recipe, userId));
   }
 
-  async updateRecipe(userId: string, id: string, input: object): Promise<RecipeDto> {
-    const recipe = await RecipeModel.findOneAndUpdate({ _id: id, owner: userId }, input, {
-      returnDocument: 'after',
-      runValidators: true,
-    }).populate<{
+  async updateRecipe(userId: string, id: string, input: RecipeUpdate): Promise<RecipeDto> {
+    let payload = null;
+    if (input.categories) {
+      payload = { ...input, categories: normalizeCategories(input.categories) };
+    }
+    const recipe = await RecipeModel.findOneAndUpdate(
+      { _id: id, owner: userId },
+      payload ?? input,
+      {
+        returnDocument: 'after',
+        runValidators: true,
+      },
+    ).populate<{
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);

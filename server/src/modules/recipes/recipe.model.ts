@@ -3,6 +3,7 @@ import { HydratedDocument, model, Schema, Types } from 'mongoose';
 export interface Recipe {
   owner: Types.ObjectId;
   title: string;
+  categories: string[];
   description: string;
   servings: number;
   prepMinutes: number;
@@ -23,6 +24,7 @@ const recipeSchema = new Schema<Recipe>(
   {
     owner: { type: Schema.Types.ObjectId, required: true, index: true, ref: 'User' },
     title: { type: String, required: true },
+    categories: { type: [String], required: true },
     description: { type: String },
     servings: { type: Number, required: true, min: 1 },
     prepMinutes: { type: Number, min: 0 },

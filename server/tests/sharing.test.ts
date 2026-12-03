@@ -13,6 +13,7 @@ beforeEach(() => {
 const validRecipe = {
   title: 'Pasta al pomodoro',
   servings: 2,
+  categories: ['primi/pasta'],
   ingredients: [{ quantity: 200, unit: 'g', name: 'spaghetti' }],
   steps: ['Boil the pasta.'],
 };

@@ -1,7 +1,9 @@
 import { z } from 'zod';
+import { ALL_CATEGORY_IDS } from '../categories/categories.js';
 
 export const recipeInputSchema = z.object({
   title: z.string().trim().nonempty().max(120),
+  categories: z.array(z.enum(ALL_CATEGORY_IDS)).min(1, 'Scegli almeno una categoria'),
   description: z.string().trim().max(2000).optional(),
   servings: z.int().min(1),
   prepMinutes: z.int().min(0).optional(),
@@ -24,6 +26,7 @@ export type RecipeUpdate = z.infer<typeof recipeUpdateSchema>;
 export interface RecipeDto {
   id: string;
   title: string;
+  categories: string[];
   description: string;
   servings: number;
   prepMinutes?: number;

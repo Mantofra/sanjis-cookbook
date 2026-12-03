@@ -17,6 +17,7 @@ const validRecipe = {
   prepMinutes: 5,
   cookMinutes: 15,
   tags: ['pasta', 'vegetarian'],
+  categories: ['primi/pasta'],
   ingredients: [
     { quantity: 200, unit: 'g', name: 'spaghetti' },
     { quantity: 400, unit: 'g', name: 'tomato passata' },
@@ -76,6 +77,7 @@ describe('POST /api/recipes', () => {
 
     const res = await createRecipe(cookie, {
       title: 'Toast',
+      categories: ['colazione'],
       servings: 1,
       ingredients: [{ name: 'bread' }],
       steps: ['Toast the bread.'],
@@ -134,6 +136,65 @@ describe('POST /api/recipes', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error.details.title).toBeDefined();
+  });
+
+  it('stores each subcategory together with its parent', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, { ...validRecipe, categories: ['primi/pasta'] });
+
+    expect(res.status).toBe(201);
+    expect(res.body.categories).toEqual(['primi', 'primi/pasta']);
+    const after = await getRecipe(cookie, res.body.id);
+    expect(after.body.categories).toEqual(['primi', 'primi/pasta']);
+  });
+
+  it('accepts a main category on its own', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, { ...validRecipe, categories: ['colazione'] });
+
+    expect(res.status).toBe(201);
+    expect(res.body.categories).toEqual(['colazione']);
+  });
+
+  it('collapses duplicate categories', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, {
+      ...validRecipe,
+      categories: ['primi/pasta', 'primi/pasta'],
+    });
+
+    expect(res.status).toBe(201);
+    expect(res.body.categories).toEqual(['primi', 'primi/pasta']);
+  });
+
+  it('returns 400 with details.categories when categories are missing', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, { ...validRecipe, categories: undefined });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.details.categories).toBeDefined();
+  });
+
+  it('returns 400 with an Italian message when categories are empty', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, { ...validRecipe, categories: [] });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.details.categories[0]).toBe('Scegli almeno una categoria');
+  });
+
+  it('returns 400 with details.categories for an id that is not in the list', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, { ...validRecipe, categories: ['primi/pizza'] });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.details.categories).toBeDefined();
   });
 
   it('returns 401 without a cookie', async () => {
@@ -274,6 +335,38 @@ describe('PATCH /api/recipes/:id', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error.details.servings).toBeDefined();
+  });
+
+  it('keeps the categories when they are not sent', async () => {
+    const cookie = await registerAndGetCookie(app);
+    const created = await createRecipe(cookie, validRecipe);
+
+    const res = await updateRecipe(cookie, created.body.id, { title: 'x' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.categories).toEqual(['primi', 'primi/pasta']);
+  });
+
+  it('returns 400 with details.categories when categories are emptied', async () => {
+    const cookie = await registerAndGetCookie(app);
+    const created = await createRecipe(cookie, validRecipe);
+
+    const res = await updateRecipe(cookie, created.body.id, { categories: [] });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.details.categories).toBeDefined();
+  });
+
+  it('replaces the categories and adds the parent', async () => {
+    const cookie = await registerAndGetCookie(app);
+    const created = await createRecipe(cookie, { ...validRecipe, categories: ['primi'] });
+
+    const res = await updateRecipe(cookie, created.body.id, { categories: ['dolci/torte'] });
+
+    expect(res.status).toBe(200);
+    expect(res.body.categories).toEqual(['dolci', 'dolci/torte']);
+    const after = await getRecipe(cookie, created.body.id);
+    expect(after.body.categories).toEqual(['dolci', 'dolci/torte']);
   });
 
   it('returns 404 when another user patches my recipe, and the recipe is unchanged', async () => {

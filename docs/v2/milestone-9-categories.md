@@ -120,11 +120,11 @@ schema still applies the inner rules when the field _is_ sent; design Part C _De
 
 Steps:
 
-- [ ] Fix the existing tests first: add `categories: ['primi/pasta']` to `validRecipe` in both
+- [x] Fix the existing tests first: add `categories: ['primi/pasta']` to `validRecipe` in both
       `recipes.test.ts` and `sharing.test.ts`, and `categories: ['colazione']` to the "accepts a recipe
       without the optional fields" body. (They still pass today, because the server ignores the unknown
       field. That's fine.)
-- [ ] Tests first, new cases in `recipes.test.ts`:
+- [x] Tests first, new cases in `recipes.test.ts`:
   - create with `categories: ['primi/pasta']` → `201`, `res.body.categories` is `['primi', 'primi/pasta']`
     **and** a fresh `GET` of the recipe says the same (it's stored, not just returned)
   - create **without** `categories` → `400`, `error.details.categories` exists
@@ -135,18 +135,18 @@ Steps:
   - PATCH `{ title: 'x' }` → categories unchanged (Review focus 2)
   - PATCH `{ categories: [] }` → `400` (Review focus 2)
   - PATCH `{ categories: ['dolci/torte'] }` → `['dolci', 'dolci/torte']` (Review focus 1)
-- [ ] Run `npm test -w server` → the new ones fail.
-- [ ] Model: add the field to the `Recipe` interface and the schema.
-- [ ] Schema: add `categories` to `recipeInputSchema`; add `categories: string[]` to `RecipeDto`.
-- [ ] Service: `createRecipe` saves `normalizeCategories(input.categories)`. `updateRecipe` does the same
+- [x] Run `npm test -w server` → the new ones fail.
+- [x] Model: add the field to the `Recipe` interface and the schema.
+- [x] Schema: add `categories` to `recipeInputSchema`; add `categories: string[]` to `RecipeDto`.
+- [x] Service: `createRecipe` saves `normalizeCategories(input.categories)`. `updateRecipe` does the same
       **only when `categories` was sent** (otherwise you'd overwrite them). While you're there, change
       `updateRecipe`'s `input: object` to the real `RecipeUpdate` type so TypeScript can see
       `input.categories`. `toRecipeDto` returns `categories: doc.categories ?? []`.
-- [ ] Run `npm test -w server` → green.
-- [ ] **Check yourself:** Milestone 10 will find "every Primi recipe" with
+- [x] Run `npm test -w server` → green.
+- [x] **Check yourself:** Milestone 10 will find "every Primi recipe" with
       `recipe.categories.includes('primi')`. Which recipes would it miss if the service trusted the client
       to add parents, and the client forgot? Why is the server the right place for this rule?
-- [ ] Commit: `feat(server): recipes require categories`
+- [x] Commit: `feat(server): recipes require categories`
 
 ### Task 9.3: Categories on the client: service and helpers
 
