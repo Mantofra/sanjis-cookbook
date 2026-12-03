@@ -36,7 +36,7 @@
   "dataGroups": [
     {
       "name": "api-read",
-      "urls": ["/api/recipes", "/api/recipes/**", "/api/auth/me"],
+      "urls": ["/api/recipes", "/api/recipes/**", "/api/categories", "/api/auth/me"],
       "cacheConfig": {
         "strategy": "freshness",
         "timeout": "3s",

@@ -186,7 +186,7 @@ label(id: string): string;      // categoryLabel(this.categories(), id)
 
 Steps:
 
-- [ ] Tests first, `categories.spec.ts`, with a small hand-written `Category[]` fixture (two or three
+- [x] Tests first, `categories.spec.ts`, with a small hand-written `Category[]` fixture (two or three
       categories are enough, e.g. Primi with Pasta, Bevande with Calde, Colazione):
   - `mostSpecific`: the two examples above; `[]` → `[]`; two branches
     `['primi', 'primi/pasta', 'bevande']` → `['primi/pasta', 'bevande']`
@@ -196,17 +196,17 @@ Steps:
     input array is unchanged afterwards
   - `categoryLabel`: main, subcategory, unknown id, empty list
   - Run `npm test -w client` → they fail.
-- [ ] Write the three functions. Hint: "is `x` a sub of `main`?" is `x.startsWith(main + '/')`.
-- [ ] `models.ts`: add `Category`, and `categories: string[]` to `Recipe` and `RecipeInput`.
-- [ ] `CategoriesService` (same `@Service()` style as `RecipesService`): fetch `GET /api/categories` once,
+- [x] Write the three functions. Hint: "is `x` a sub of `main`?" is `x.startsWith(main + '/')`.
+- [x] `models.ts`: add `Category`, and `categories: string[]` to `Recipe` and `RecipeInput`.
+- [x] `CategoriesService` (same `@Service()` style as `RecipesService`): fetch `GET /api/categories` once,
       the first time the service is created, into a private `signal<Category[]>([])` exposed read-only.
       If the request fails, keep `[]`. Labels then fall back to ids, and nothing breaks.
-- [ ] `ngsw-config.json`: add `"/api/categories"` to the `api-read` dataGroup's `urls`.
-- [ ] Run `npm test -w client` → green. (`npm run build -w client` too: a wrong field type in `models.ts`
+- [x] `ngsw-config.json`: add `"/api/categories"` to the `api-read` dataGroup's `urls`.
+- [x] Run `npm test -w client` → green. (`npm run build -w client` too: a wrong field type in `models.ts`
       shows up as compile errors in the pages.)
-- [ ] **Check yourself:** Offline, with `/api/categories` **not** in `ngsw-config.json`, what would a recipe
+- [x] **Check yourself:** Offline, with `/api/categories` **not** in `ngsw-config.json`, what would a recipe
       card show where the chips are? Why is that better than a crash, and why still not good enough?
-- [ ] Commit: `feat(client): category helpers and service`
+- [x] Commit: `feat(client): category helpers and service`
 
 ### Task 9.4: The category picker in the form
 

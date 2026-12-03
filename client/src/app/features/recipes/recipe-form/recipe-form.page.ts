@@ -30,6 +30,7 @@ export class RecipeFormPage implements OnInit {
 
   form = this._fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(120)]],
+    categories: this._fb.nonNullable.control<string[]>([], Validators.required),
     description: ['', [Validators.maxLength(2000)]],
     servings: [1, [Validators.required, Validators.min(1)]],
     prepMinutes: this._fb.control<number | null>(null, Validators.min(0)),
@@ -115,6 +116,7 @@ export class RecipeFormPage implements OnInit {
     const description = raw.description.trim();
     return {
       title: raw.title,
+      categories: raw.categories,
       servings: raw.servings,
       ...(description && { description }),
       ...(raw.prepMinutes != null && { prepMinutes: raw.prepMinutes }),
