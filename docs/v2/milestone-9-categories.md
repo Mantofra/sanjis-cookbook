@@ -80,7 +80,7 @@ export function normalizeCategories(ids: string[]): string[];
 
 Steps:
 
-- [ ] Tests first, in `categories.test.ts`, a `describe('normalizeCategories')` block (plain unit tests, no
+- [x] Tests first, in `categories.test.ts`, a `describe('normalizeCategories')` block (plain unit tests, no
       `request(app)`):
   - `['primi/pasta']` → `['primi', 'primi/pasta']`
   - `['colazione']` → `['colazione']` (a main category alone stays alone)
@@ -88,21 +88,21 @@ Steps:
   - `['dolci/torte', 'antipasti']` → `['antipasti', 'dolci', 'dolci/torte']` (list order, not input order)
   - `['salse/calde', 'bevande/calde']` → `['salse', 'salse/calde', 'bevande', 'bevande/calde']` (same
     suffix, different parents: why the ids are full paths)
-- [ ] Tests first, a `describe('GET /api/categories')` block: no cookie → `200`; `res.body` has length 10;
+- [x] Tests first, a `describe('GET /api/categories')` block: no cookie → `200`; `res.body` has length 10;
       `res.body[0].id` is `'antipasti'`; the `primi` entry's subcategories include
       `{ id: 'primi/pasta', name: 'Pasta' }`; `colazione` has `subcategories: []`. Run `npm test -w server` →
       they fail.
-- [ ] Write `CATEGORIES` by copying the design table carefully (ids **and** names; subcategory ids get the
+- [x] Write `CATEGORIES` by copying the design table carefully (ids **and** names; subcategory ids get the
       `parent/` prefix). Derive `ALL_CATEGORY_IDS` from it with `flatMap`; never type the ids a second
       time.
-- [ ] Write `normalizeCategories`. Hint: a subcategory's parent is the part before the `/`; a `Set` removes
+- [x] Write `normalizeCategories`. Hint: a subcategory's parent is the part before the `/`; a `Set` removes
       duplicates; sort with `ALL_CATEGORY_IDS.indexOf(...)`.
-- [ ] `categories.routes.ts`: `createCategoriesRouter()` with one `GET /` that sends `CATEGORIES`. Mount it
+- [x] `categories.routes.ts`: `createCategoriesRouter()` with one `GET /` that sends `CATEGORIES`. Mount it
       in `app.ts` at `/api/categories`, next to the other routers (Review focus 3).
-- [ ] Run `npm test -w server` → green.
-- [ ] **Check yourself:** Why is this route public when every recipe route uses `requireAuth`? What would
+- [x] Run `npm test -w server` → green.
+- [x] **Check yourself:** Why is this route public when every recipe route uses `requireAuth`? What would
       the test get if you mounted it _after_ the `app.use('/api', …)` 404 handler?
-- [ ] Commit: `feat(server): category list and GET /api/categories`
+- [x] Commit: `feat(server): category list and GET /api/categories`
 
 ### Task 9.2: Recipes require and store categories
 
