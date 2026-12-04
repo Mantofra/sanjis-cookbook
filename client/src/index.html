@@ -16,9 +16,76 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..600&display=swap"
     />
+    <!-- Splash shown inside <app-root> until Angular bootstraps and replaces it. Inline so it paints
+         before any bundle loads. -->
+    <style>
+      .splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: #fff1d0;
+        color: #2a1711;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        text-align: center;
+      }
+      .splash__logo {
+        width: 72px;
+        height: 72px;
+        animation: splash-bob 1.6s ease-in-out infinite;
+      }
+      .splash__title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .splash__status {
+        margin: 0;
+        color: #6e4d3e;
+      }
+      .splash__hint {
+        max-width: 22rem;
+        margin: 0;
+        color: #6e4d3e;
+        font-size: 0.875rem;
+        opacity: 0;
+        animation: splash-in 0.4s 4s forwards;
+      }
+      @keyframes splash-bob {
+        50% {
+          transform: translateY(-8px) rotate(-6deg);
+        }
+      }
+      @keyframes splash-in {
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash__logo {
+          animation: none;
+        }
+        .splash__hint {
+          animation-duration: 0s;
+        }
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="splash" role="status">
+        <img class="splash__logo" src="favicon.svg" alt="" width="72" height="72" />
+        <p class="splash__title">Sanji's Cookbook</p>
+        <p class="splash__status">Accendo i fornelli…</p>
+        <p class="splash__hint">
+          Il server si sta svegliando dopo un periodo di inattività: può volerci fino a un minuto.
+        </p>
+      </div>
+    </app-root>
     <noscript>Attiva JavaScript per usare l’applicazione.</noscript>
   </body>
 </html>
