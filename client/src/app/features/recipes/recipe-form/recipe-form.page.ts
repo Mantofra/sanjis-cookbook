@@ -3,7 +3,7 @@ import { Component, computed, inject, input, OnInit, signal } from '@angular/cor
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { RecipesService } from '../recipes.service';
-import { Ingredient, Recipe, RecipeInput } from '../../../core/models';
+import { Category, Ingredient, Recipe, RecipeInput } from '../../../core/models';
 import { errorMessage } from '../../../shared/error-message';
 import { CategoriesService } from '../categories/categories.service';
 import { parentOf, toggleCategory } from '../categories/categories';
@@ -124,6 +124,15 @@ export class RecipeFormPage implements OnInit {
 
   protected onRetryCategories(): void {
     this._categoriesSrv.load();
+  }
+
+  protected isPicked(id: string): boolean {
+    return this.form.controls.categories.value.includes(id);
+  }
+
+  /** Names of the ticked subcategories, so a closed group still shows what's chosen in it. */
+  protected pickedSubNames(category: Category): string[] {
+    return category.subcategories.filter((sub) => this.isPicked(sub.id)).map((sub) => sub.name);
   }
 
   protected onCategoryChange(id: string, event: Event): void {
