@@ -109,6 +109,18 @@ describe('POST /api/recipes', () => {
     expect(res.body.error.details.servings).toBeDefined();
   });
 
+  it('stores ingredient units in lowercase', async () => {
+    const cookie = await registerAndGetCookie(app);
+
+    const res = await createRecipe(cookie, {
+      ...validRecipe,
+      ingredients: [{ quantity: 200, unit: ' Ml ', name: 'Milk' }],
+    });
+
+    expect(res.status).toBe(201);
+    expect(res.body.ingredients[0]).toEqual({ quantity: 200, unit: 'ml', name: 'Milk' });
+  });
+
   it('accepts a fractional ingredient quantity', async () => {
     const cookie = await registerAndGetCookie(app);
 
@@ -310,6 +322,18 @@ describe('GET /api/recipes', () => {
 });
 
 describe('PATCH /api/recipes/:id', () => {
+  it('stores updated ingredient units in lowercase', async () => {
+    const cookie = await registerAndGetCookie(app);
+    const created = await createRecipe(cookie, validRecipe);
+
+    const res = await updateRecipe(cookie, created.body.id, {
+      ingredients: [{ quantity: 1, unit: 'KG', name: 'flour' }],
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.body.ingredients[0].unit).toBe('kg');
+  });
+
   it('returns 200 with the new title; other fields unchanged', async () => {
     const cookie = await registerAndGetCookie(app);
     const created = await createRecipe(cookie, validRecipe);
