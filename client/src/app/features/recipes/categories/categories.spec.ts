@@ -1,5 +1,5 @@
 import { Category } from '../../../core/models';
-import { categoryLabel, mostSpecific, parentOf, toggleCategory } from './categories';
+import { categoryLabel, categoryParts, mostSpecific, parentOf, toggleCategory } from './categories';
 
 const list: Category[] = [
   { id: 'primi', name: 'Primi piatti', subcategories: [{ id: 'primi/pasta', name: 'Pasta' }] },
@@ -68,6 +68,24 @@ describe('toggleCategory', () => {
 
     expect(selected).toEqual(['primi', 'bevande']); // contents unchanged
     expect(result).not.toBe(selected); // a new array
+  });
+});
+
+describe('categoryParts', () => {
+  it('gives just the name of a main category', () => {
+    expect(categoryParts(list, 'colazione')).toEqual(['Colazione e merenda']);
+  });
+
+  it('gives parent name then subcategory name', () => {
+    expect(categoryParts(list, 'bevande/calde')).toEqual(['Bevande', 'Calde']);
+  });
+
+  it.each(['dolci', 'primi/pizza'])('falls back to the id for unknown %s', (id) => {
+    expect(categoryParts(list, id)).toEqual([id]);
+  });
+
+  it('falls back to the id while the list is still empty', () => {
+    expect(categoryParts([], 'primi/pasta')).toEqual(['primi/pasta']);
   });
 });
 

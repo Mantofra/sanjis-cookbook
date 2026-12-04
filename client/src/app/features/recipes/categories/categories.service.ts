@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { Category } from '../../../core/models';
-import { categoryLabel } from './categories';
+import { categoryLabel, categoryParts } from './categories';
 
 @Service()
 export class CategoriesService {
@@ -32,5 +32,9 @@ export class CategoriesService {
 
   label(id: string): string {
     return categoryLabel(this.categories(), id);
+  }
+
+  parts(id: string): string[] {
+    return categoryParts(this.categories(), id);
   }
 }

@@ -16,12 +16,17 @@ export function toggleCategory(selected: string[], id: string, checked: boolean)
   return selected.filter((item) => item !== id && !item.startsWith(id + '/'));
 }
 
-export function categoryLabel(list: Category[], id: string): string {
+/** Display names for an id: `[main]` or `[main, sub]`; `[id]` while unknown, so a chip is never empty. */
+export function categoryParts(list: Category[], id: string): string[] {
   const mainId = parentOf(id);
   const main = list.find((category) => category.id === mainId);
-  if (!main) return id;
-  if (id === mainId) return main.name;
+  if (!main) return [id];
+  if (id === mainId) return [main.name];
 
   const sub = main.subcategories.find((subcategory) => subcategory.id === id);
-  return sub ? `${main.name} · ${sub.name}` : id;
+  return sub ? [main.name, sub.name] : [id];
+}
+
+export function categoryLabel(list: Category[], id: string): string {
+  return categoryParts(list, id).join(' · ');
 }
