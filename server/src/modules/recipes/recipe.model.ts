@@ -34,7 +34,7 @@ const recipeSchema = new Schema<Recipe>(
       type: [
         {
           quantity: { type: Number, min: 0 },
-          unit: { type: String },
+          unit: { type: String, lowercase: true },
           name: { type: String, required: true },
         },
       ],
