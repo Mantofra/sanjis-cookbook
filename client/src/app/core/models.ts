@@ -42,8 +42,14 @@ export interface RecipeInput {
   steps: string[];
 }
 
+/** `id` is the full 'parent/child' path. */
+export interface Subcategory {
+  id: string;
+  name: string;
+}
+
 export interface Category {
   id: string;
   name: string;
-  subcategories: { id: string; name: string }[];
+  subcategories: Subcategory[];
 }

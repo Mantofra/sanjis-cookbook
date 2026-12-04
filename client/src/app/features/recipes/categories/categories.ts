@@ -1,19 +1,23 @@
 import { Category } from '../../../core/models';
 
+/** A subcategory's main id is the part before the '/'; a main id is its own parent. */
+export function parentOf(id: string): string {
+  return id.split('/')[0];
+}
+
 export function mostSpecific(ids: string[]): string[] {
   return ids.filter((id) => !ids.some((other) => other.startsWith(id + '/')));
 }
 
 export function toggleCategory(selected: string[], id: string, checked: boolean): string[] {
   if (checked) {
-    const added = id.includes('/') ? [id.split('/')[0], id] : [id];
-    return [...new Set([...selected, ...added])];
+    return [...new Set([...selected, parentOf(id), id])];
   }
   return selected.filter((item) => item !== id && !item.startsWith(id + '/'));
 }
 
 export function categoryLabel(list: Category[], id: string): string {
-  const mainId = id.split('/')[0];
+  const mainId = parentOf(id);
   const main = list.find((category) => category.id === mainId);
   if (!main) return id;
   if (id === mainId) return main.name;

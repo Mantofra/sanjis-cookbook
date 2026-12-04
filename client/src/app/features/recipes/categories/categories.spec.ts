@@ -1,11 +1,21 @@
 import { Category } from '../../../core/models';
-import { categoryLabel, mostSpecific, toggleCategory } from './categories';
+import { categoryLabel, mostSpecific, parentOf, toggleCategory } from './categories';
 
 const list: Category[] = [
   { id: 'primi', name: 'Primi piatti', subcategories: [{ id: 'primi/pasta', name: 'Pasta' }] },
   { id: 'bevande', name: 'Bevande', subcategories: [{ id: 'bevande/calde', name: 'Calde' }] },
   { id: 'colazione', name: 'Colazione e merenda', subcategories: [] },
 ];
+
+describe('parentOf', () => {
+  it('gives the main id of a subcategory', () => {
+    expect(parentOf('primi/pasta')).toBe('primi');
+  });
+
+  it('gives a main id back unchanged', () => {
+    expect(parentOf('colazione')).toBe('colazione');
+  });
+});
 
 describe('mostSpecific', () => {
   it('drops a main category when one of its subcategories is there', () => {

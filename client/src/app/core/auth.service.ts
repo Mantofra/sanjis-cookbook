@@ -8,9 +8,9 @@ import { clearOfflineData } from './offline-cache';
 export class AuthService {
   private _http = inject(HttpClient);
   private _currentUser = signal<User | null>(null);
-  public currentUser = this._currentUser.asReadonly();
+  currentUser = this._currentUser.asReadonly();
 
-  public loadMe(): Promise<void> {
+  loadMe(): Promise<void> {
     return firstValueFrom(
       this._http.get<User>('/api/auth/me').pipe(
         tap((user) => this._currentUser.set(user)),
@@ -23,27 +23,27 @@ export class AuthService {
     );
   }
 
-  public register(email: string, password: string, displayName: string): Observable<User> {
+  register(email: string, password: string, displayName: string): Observable<User> {
     return this._http.post<User>('/api/auth/register', { email, password, displayName }).pipe(
       concatMap((user) => from(clearOfflineData()).pipe(map(() => user))),
       tap((user) => this._currentUser.set(user)),
     );
   }
 
-  public login(email: string, password: string): Observable<User> {
+  login(email: string, password: string): Observable<User> {
     return this._http.post<User>('/api/auth/login', { email, password }).pipe(
       concatMap((user) => from(clearOfflineData()).pipe(map(() => user))),
       tap((user) => this._currentUser.set(user)),
     );
   }
 
-  public logout(): Observable<void> {
+  logout(): Observable<void> {
     return this._http
       .post<void>('/api/auth/logout', {})
       .pipe(concatMap(() => from(clearOfflineData()).pipe(tap(() => this._currentUser.set(null)))));
   }
 
-  public clearUser(): void {
+  clearUser(): void {
     this._currentUser.set(null);
   }
 }

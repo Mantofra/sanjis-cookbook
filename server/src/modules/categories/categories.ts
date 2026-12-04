@@ -114,11 +114,15 @@ export const ALL_CATEGORY_IDS: string[] = CATEGORIES.flatMap((category) => [
   ...category.subcategories.map((subcategory) => subcategory.id),
 ]);
 
+/** A subcategory's main id is the part before the '/'; a main id is its own parent. */
+export function parentOf(id: string): string {
+  return id.split('/')[0];
+}
+
 export function normalizeCategories(ids: string[]): string[] {
   const unsorted = new Set<string>();
   for (const id of ids) {
-    const parent = id.split('/')[0];
-    unsorted.add(parent);
+    unsorted.add(parentOf(id));
     unsorted.add(id);
   }
   const sorted = [...unsorted];

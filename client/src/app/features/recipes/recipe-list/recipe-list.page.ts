@@ -22,12 +22,14 @@ export class RecipeListPage implements OnInit {
 
   // Bound from the `?scope=` query param via withComponentInputBinding()
   scope = input<string>();
-  activeScope = computed<RecipeScope>(() => (this.scope() === 'shared' ? 'shared' : 'mine'));
+  protected activeScope = computed<RecipeScope>(() =>
+    this.scope() === 'shared' ? 'shared' : 'mine',
+  );
   private _activeScope$ = toObservable(this.activeScope);
 
-  loading = signal<boolean>(true);
-  error = signal<string | null>(null);
-  recipes = signal<Recipe[]>([]);
+  protected loading = signal<boolean>(true);
+  protected error = signal<string | null>(null);
+  protected recipes = signal<Recipe[]>([]);
 
   protected categoryChips(recipe: Recipe): string[] {
     // A response cached offline before categories existed has no field at all.

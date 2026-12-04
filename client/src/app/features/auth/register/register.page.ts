@@ -15,19 +15,19 @@ import { errorMessage } from '../../../shared/error-message';
 export class RegisterPage implements OnInit {
   private _fb = inject(FormBuilder);
   private _destroyRef = inject(DestroyRef);
-  private _authSrv = inject(AuthService);
+  private _authService = inject(AuthService);
   private router = inject(Router);
 
-  public form = this._fb.nonNullable.group({
+  protected form = this._fb.nonNullable.group({
     email: ['', { validators: [Validators.required, Validators.email] }],
     password: ['', { validators: [Validators.required, Validators.minLength(8)] }],
     displayName: ['', { validators: [Validators.required, Validators.maxLength(50)] }],
   });
 
-  public submitting = signal<boolean>(false);
+  protected submitting = signal<boolean>(false);
 
-  public serverError = signal<string | null>(null);
-  public serverDetails = signal<string[]>([]);
+  protected serverError = signal<string | null>(null);
+  protected serverDetails = signal<string[]>([]);
 
   ngOnInit(): void {
     this.form.valueChanges.pipe(takeUntilDestroyed(this._destroyRef)).subscribe(() => {
@@ -36,11 +36,11 @@ export class RegisterPage implements OnInit {
     });
   }
 
-  public onSubmit(): void {
+  protected onSubmit(): void {
     if (this.form.valid) {
       this.submitting.set(true);
       const { email, password, displayName } = this.form.getRawValue();
-      this._authSrv.register(email, password, displayName).subscribe({
+      this._authService.register(email, password, displayName).subscribe({
         next: () => this.router.navigateByUrl('/recipes'),
         error: (err: HttpErrorResponse) => {
           this.submitting.set(false);

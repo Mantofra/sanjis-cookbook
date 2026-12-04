@@ -170,23 +170,23 @@ export class SharePanel {
   recipeChange = output<Recipe>();
 
   // A [formGroup] on the <form> is required for (ngSubmit) to fire and to prevent a native submit.
-  form = new FormGroup({
+  protected form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.email],
     }),
   });
-  get email() {
+  protected get email() {
     return this.form.controls.email;
   }
-  busy = signal(false);
-  error = signal<string | null>(null);
+  protected busy = signal(false);
+  protected error = signal<string | null>(null);
 
-  initial(name: string): string {
+  protected initial(name: string): string {
     return name.trim().charAt(0).toUpperCase() || '?';
   }
 
-  onShare(): void {
+  protected onShare(): void {
     if (this.email.invalid || this.busy()) return;
 
     this._run(this._recipesService.share(this.recipe().id, this.email.value.trim()), () =>
@@ -194,7 +194,7 @@ export class SharePanel {
     );
   }
 
-  onUnshare(userId: string): void {
+  protected onUnshare(userId: string): void {
     if (this.busy()) return;
     this._run(this._recipesService.unshare(this.recipe().id, userId));
   }

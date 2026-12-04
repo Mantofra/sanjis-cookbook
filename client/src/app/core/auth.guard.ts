@@ -11,10 +11,10 @@ export const authGuard: CanActivateFn = (
   _route: ActivatedRouteSnapshot,
   _state: RouterStateSnapshot,
 ) => {
-  const authSrv = inject(AuthService);
+  const authService = inject(AuthService);
   const router = inject(Router);
 
-  if (!authSrv.currentUser()) {
+  if (!authService.currentUser()) {
     return router.createUrlTree(['/login']);
   }
   return true;

@@ -24,13 +24,13 @@ export class RecipeDetailPage implements OnInit {
   // Bound from the `:id` route param via withComponentInputBinding()
   id = input.required<string>();
 
-  recipe = signal<Recipe | null>(null);
-  loading = signal<boolean>(true);
-  notFound = signal<boolean>(false);
-  error = signal<string | null>(null);
-  deleting = signal<boolean>(false);
-  chosenServings = signal<number>(1);
-  scaledIngredients = computed(() => {
+  protected recipe = signal<Recipe | null>(null);
+  protected loading = signal<boolean>(true);
+  protected notFound = signal<boolean>(false);
+  protected error = signal<string | null>(null);
+  protected deleting = signal<boolean>(false);
+  protected chosenServings = signal<number>(1);
+  protected scaledIngredients = computed(() => {
     const recipe = this.recipe();
     if (!recipe) return [];
     return scaleIngredients(recipe.ingredients, recipe.servings, this.chosenServings());
@@ -46,11 +46,11 @@ export class RecipeDetailPage implements OnInit {
   }
 
   /** The share panel returns the updated recipe; keep the chosen servings as they are. */
-  public onRecipeChange(recipe: Recipe): void {
+  protected onRecipeChange(recipe: Recipe): void {
     this.recipe.set(recipe);
   }
 
-  public onDelete(): void {
+  protected onDelete(): void {
     const recipe = this.recipe();
     if (!recipe || !confirm(`Eliminare "${recipe.title}"? Non potrai annullare.`)) return;
 

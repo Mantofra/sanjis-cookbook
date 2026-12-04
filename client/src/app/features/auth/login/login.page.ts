@@ -15,18 +15,18 @@ import { errorMessage } from '../../../shared/error-message';
 export class LoginPage implements OnInit {
   private _fb = inject(FormBuilder);
   private _destroyRef = inject(DestroyRef);
-  private _authSrv = inject(AuthService);
+  private _authService = inject(AuthService);
   private router = inject(Router);
 
-  public form = this._fb.nonNullable.group({
+  protected form = this._fb.nonNullable.group({
     email: ['', { validators: [Validators.required, Validators.email] }],
     password: ['', { validators: [Validators.required] }],
   });
 
-  public submitting = signal<boolean>(false);
+  protected submitting = signal<boolean>(false);
 
-  public serverError = signal<string | null>(null);
-  public serverDetails = signal<string[]>([]);
+  protected serverError = signal<string | null>(null);
+  protected serverDetails = signal<string[]>([]);
 
   ngOnInit(): void {
     this.form.valueChanges.pipe(takeUntilDestroyed(this._destroyRef)).subscribe(() => {
@@ -35,11 +35,11 @@ export class LoginPage implements OnInit {
     });
   }
 
-  public onSubmit(): void {
+  protected onSubmit(): void {
     if (this.form.valid) {
       this.submitting.set(true);
       const { email, password } = this.form.getRawValue();
-      this._authSrv.login(email, password).subscribe({
+      this._authService.login(email, password).subscribe({
         next: () => this.router.navigateByUrl('/recipes'),
         error: (err: HttpErrorResponse) => {
           this.submitting.set(false);

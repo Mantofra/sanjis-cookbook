@@ -85,18 +85,14 @@ class RecipesService {
   }
 
   async updateRecipe(userId: string, id: string, input: RecipeUpdate): Promise<RecipeDto> {
-    let payload = null;
-    if (input.categories) {
-      payload = { ...input, categories: normalizeCategories(input.categories) };
-    }
-    const recipe = await RecipeModel.findOneAndUpdate(
-      { _id: id, owner: userId },
-      payload ?? input,
-      {
-        returnDocument: 'after',
-        runValidators: true,
-      },
-    ).populate<{
+    // Only touch categories when the client sent them; otherwise a PATCH would wipe them.
+    const update = input.categories
+      ? { ...input, categories: normalizeCategories(input.categories) }
+      : input;
+    const recipe = await RecipeModel.findOneAndUpdate({ _id: id, owner: userId }, update, {
+      returnDocument: 'after',
+      runValidators: true,
+    }).populate<{
       owner: OwnerRef;
       sharedWith: SharedUserRef[];
     }>(RECIPE_POPULATE);

@@ -2,7 +2,17 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Express } from 'express';
 import { createApp } from '../src/app.js';
-import { normalizeCategories } from '../src/modules/categories/categories.js';
+import { normalizeCategories, parentOf } from '../src/modules/categories/categories.js';
+
+describe('parentOf', () => {
+  it('gives the main id of a subcategory', () => {
+    expect(parentOf('primi/pasta')).toBe('primi');
+  });
+
+  it('gives a main id back unchanged', () => {
+    expect(parentOf('colazione')).toBe('colazione');
+  });
+});
 
 describe('normalizeCategories', () => {
   it('adds the parent of a subcategory', () => {

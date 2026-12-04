@@ -7,7 +7,7 @@ import { categoryLabel } from './categories';
 export class CategoriesService {
   private _http = inject(HttpClient);
   private _categories = signal<Category[]>([]);
-  public categories = this._categories.asReadonly();
+  categories = this._categories.asReadonly();
 
   constructor() {
     this._http.get<Category[]>('/api/categories').subscribe({
@@ -16,7 +16,7 @@ export class CategoriesService {
     });
   }
 
-  public label(id: string): string {
+  label(id: string): string {
     return categoryLabel(this.categories(), id);
   }
 }
