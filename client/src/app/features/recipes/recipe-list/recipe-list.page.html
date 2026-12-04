@@ -43,6 +43,16 @@
             }
 
             <div class="card__foot">
+              @if (categoryChips(recipe); as ids) {
+                @if (ids.length) {
+                  <ul class="categories" aria-label="Categorie">
+                    @for (id of ids; track id) {
+                      <li class="category">{{ categoriesService.label(id) }}</li>
+                    }
+                  </ul>
+                }
+              }
+
               @if (recipe.tags.length) {
                 <ul class="tags">
                   @for (tag of recipe.tags; track tag) {

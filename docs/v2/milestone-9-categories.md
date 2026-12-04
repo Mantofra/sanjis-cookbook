@@ -252,18 +252,18 @@ sends `categories` in every create and edit request.
 
 **Interfaces — consumes:** `mostSpecific` (9.3), `CategoriesService.label` (9.3).
 
-- [ ] On each card and on the detail page, show `mostSpecific(recipe.categories)` as chips, each with
+- [x] On each card and on the detail page, show `mostSpecific(recipe.categories)` as chips, each with
       `label(id)`. Put them near the existing tags but styled differently (Review focus 6: a reader must tell
       a category from a free-text tag at a glance). No categories → no chip row at all, not an empty one.
-- [ ] **Verify (Review focus 6):** recipes with `primi/pasta`, with only `colazione`, with two branches
+- [x] **Verify (Review focus 6):** recipes with `primi/pasta`, with only `colazione`, with two branches
       (`dolci/torte` + `dolci/cioccolato`, which is two chips, both "Dolci e dessert · …"), and a shared
       recipe seen by the friend (same chips).
-- [ ] **Verify offline (Review focus 7):** production build (`npm run build`, then `npm start`, then
+- [x] **Verify offline (Review focus 7):** production build (`npm run build`, then `npm start`, then
       `http://localhost:3000`, as in milestone 7), open the list and a recipe online, DevTools → Offline, reload → chips still show names,
       not ids.
 - [ ] **Check yourself:** Why "Bevande · Calde" instead of just "Calde"? Find two other subcategory names in
       the list that would be confusing alone.
-- [ ] Commit: `feat(client): category chips`
+- [x] Commit: `feat(client): category chips`
 - [ ] **Ship it:** lint/format/test/build, PR, CI green, merge, wait for Render. On the phone, after the app
       updates (two restarts, milestone 7's update behaviour), create a recipe with a category and see its
       chip. 🎉

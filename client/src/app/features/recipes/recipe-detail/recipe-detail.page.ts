@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Recipe } from '../../../core/models';
 import { QuantityPipe } from '../../../shared/quantity.pipe';
 import { RecipesService } from '../recipes.service';
+import { mostSpecific } from '../categories/categories';
+import { CategoriesService } from '../categories/categories.service';
 import { scaleIngredients } from '../scaling/scaling';
 import { SharePanel } from '../share-panel';
 import { errorMessage } from '../../../shared/error-message';
@@ -16,6 +18,7 @@ import { errorMessage } from '../../../shared/error-message';
 })
 export class RecipeDetailPage implements OnInit {
   private _recipesService = inject(RecipesService);
+  protected categoriesService = inject(CategoriesService);
   private _router = inject(Router);
 
   // Bound from the `:id` route param via withComponentInputBinding()
@@ -32,6 +35,11 @@ export class RecipeDetailPage implements OnInit {
     if (!recipe) return [];
     return scaleIngredients(recipe.ingredients, recipe.servings, this.chosenServings());
   });
+
+  protected categoryChips(recipe: Recipe): string[] {
+    // A response cached offline before categories existed has no field at all.
+    return mostSpecific(recipe.categories ?? []);
+  }
 
   ngOnInit(): void {
     this._getRecipe();

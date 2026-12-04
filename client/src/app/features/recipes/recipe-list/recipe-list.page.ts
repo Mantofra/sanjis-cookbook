@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { catchError, of, switchMap, tap } from 'rxjs';
 import { Recipe, RecipeScope } from '../../../core/models';
 import { RecipesService } from '../recipes.service';
+import { mostSpecific } from '../categories/categories';
+import { CategoriesService } from '../categories/categories.service';
 import { errorMessage } from '../../../shared/error-message';
 
 @Component({
@@ -15,6 +17,7 @@ import { errorMessage } from '../../../shared/error-message';
 })
 export class RecipeListPage implements OnInit {
   private _recipesService = inject(RecipesService);
+  protected categoriesService = inject(CategoriesService);
   private _destroyRef = inject(DestroyRef);
 
   // Bound from the `?scope=` query param via withComponentInputBinding()
@@ -25,6 +28,11 @@ export class RecipeListPage implements OnInit {
   loading = signal<boolean>(true);
   error = signal<string | null>(null);
   recipes = signal<Recipe[]>([]);
+
+  protected categoryChips(recipe: Recipe): string[] {
+    // A response cached offline before categories existed has no field at all.
+    return mostSpecific(recipe.categories ?? []);
+  }
 
   ngOnInit(): void {
     // Re-fetch whenever the tab (query param) changes; switchMap drops stale responses.

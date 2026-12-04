@@ -275,6 +275,25 @@ textarea {
   font-weight: 600;
 }
 
+/* Categories: solid and squared, so they never read as free-text tags */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category {
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: var(--basil);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
