@@ -5,6 +5,8 @@ import { Router, RouterModule } from '@angular/router';
 import { RecipesService } from '../recipes.service';
 import { Ingredient, Recipe, RecipeInput } from '../../../core/models';
 import { errorMessage } from '../../../shared/error-message';
+import { CategoriesService } from '../categories/categories.service';
+import { parentOf, toggleCategory } from '../categories/categories';
 
 @Component({
   imports: [ReactiveFormsModule, RouterModule],
@@ -14,22 +16,27 @@ import { errorMessage } from '../../../shared/error-message';
 })
 export class RecipeFormPage implements OnInit {
   private _recipesSrv = inject(RecipesService);
+  private _categoriesSrv = inject(CategoriesService);
   private _router = inject(Router);
   private _fb = inject(FormBuilder);
 
-  serverError = signal<string | null>(null);
-  serverDetails = signal<Record<string, string[]>>({});
-  submitting = signal(false);
+  protected categories = this._categoriesSrv.categories;
+  protected categoriesStatus = this._categoriesSrv.status;
+  protected openGroups = signal<Set<string>>(new Set());
+  protected serverError = signal<string | null>(null);
+  protected serverDetails = signal<Record<string, string[]>>({});
+  protected submitting = signal(false);
   // Edit mode only: the form stays hidden until the recipe is in, so a blank form can never be saved over it.
-  loading = signal(false);
-  loadError = signal<string | null>(null);
+  protected loading = signal(false);
+  protected loadError = signal<string | null>(null);
 
   // Bound from the ':id' route param via withComponentInputBinding() — the name must match.
   id = input<string>();
-  isEdit = computed(() => !!this.id());
+  protected isEdit = computed(() => !!this.id());
 
-  form = this._fb.nonNullable.group({
+  protected form = this._fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(120)]],
+    categories: this._fb.nonNullable.control<string[]>([], Validators.required),
     description: ['', [Validators.maxLength(2000)]],
     servings: [1, [Validators.required, Validators.min(1)]],
     prepMinutes: this._fb.control<number | null>(null, Validators.min(0)),
@@ -39,10 +46,10 @@ export class RecipeFormPage implements OnInit {
     steps: this._fb.nonNullable.array([this._newStep()]),
   });
 
-  get ingredients() {
+  protected get ingredients() {
     return this.form.controls.ingredients;
   }
-  get steps() {
+  protected get steps() {
     return this.form.controls.steps;
   }
 
@@ -76,12 +83,15 @@ export class RecipeFormPage implements OnInit {
 
     this.form.patchValue({
       title: recipe.title,
+      categories: recipe.categories ?? [],
       description: recipe.description ?? '',
       servings: recipe.servings,
       prepMinutes: recipe.prepMinutes ?? null,
       cookMinutes: recipe.cookMinutes ?? null,
       tags: recipe.tags.join(', '),
     });
+
+    this.openGroups.set(new Set((recipe.categories ?? []).map(parentOf)));
   }
 
   private _newIngredient(ing?: Ingredient) {
@@ -96,17 +106,31 @@ export class RecipeFormPage implements OnInit {
     return this._fb.nonNullable.control(text, Validators.required);
   }
 
-  addIngredient(): void {
+  protected addIngredient(): void {
     this.ingredients.push(this._newIngredient());
   }
-  removeIngredient(i: number): void {
+
+  protected removeIngredient(i: number): void {
     this.ingredients.removeAt(i);
   }
-  addStep(): void {
+
+  protected addStep(): void {
     this.steps.push(this._newStep());
   }
-  removeStep(i: number) {
+
+  protected removeStep(i: number) {
     this.steps.removeAt(i);
+  }
+
+  protected onRetryCategories(): void {
+    this._categoriesSrv.load();
+  }
+
+  protected onCategoryChange(id: string, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    const control = this.form.controls.categories;
+    control.setValue(toggleCategory(control.value, id, checked));
+    control.markAsTouched();
   }
 
   // Empty optional fields are omitted, never sent as "" / null / 0.
@@ -115,6 +139,7 @@ export class RecipeFormPage implements OnInit {
     const description = raw.description.trim();
     return {
       title: raw.title,
+      categories: raw.categories,
       servings: raw.servings,
       ...(description && { description }),
       ...(raw.prepMinutes != null && { prepMinutes: raw.prepMinutes }),
@@ -132,7 +157,7 @@ export class RecipeFormPage implements OnInit {
     };
   }
 
-  onSubmit(): void {
+  protected onSubmit(): void {
     if (this.form.invalid) return;
     this.submitting.set(true);
     this.serverError.set(null);

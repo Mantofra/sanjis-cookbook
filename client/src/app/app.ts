@@ -12,12 +12,12 @@ import { errorMessage } from './shared/error-message';
 export class App {
   protected readonly title = signal("Sanji's Cookbook");
   private _router = inject(Router);
-  public auth = inject(AuthService);
-  public logoutError = signal<string | null>(null);
+  protected authSrv = inject(AuthService);
+  protected logoutError = signal<string | null>(null);
 
-  public onLogout(): void {
+  protected onLogout(): void {
     this.logoutError.set(null);
-    this.auth.logout().subscribe({
+    this.authSrv.logout().subscribe({
       next: () => this._router.navigateByUrl('/login'),
       error: (err) => this.logoutError.set(errorMessage(err)),
     });

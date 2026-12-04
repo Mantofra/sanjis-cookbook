@@ -30,6 +30,8 @@
           <p class="hero__description">{{ recipe.description }}</p>
         }
 
+        <app-category-chips class="hero__categories" [ids]="recipe.categories" />
+
         @if (recipe.tags.length) {
           <ul class="tags hero__tags">
             @for (tag of recipe.tags; track tag) {

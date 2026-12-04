@@ -15,6 +15,7 @@ export type RecipeScope = 'mine' | 'shared';
 export interface Recipe {
   id: string;
   title: string;
+  categories: string[];
   description?: string;
   servings: number;
   prepMinutes?: number;
@@ -31,6 +32,7 @@ export interface Recipe {
 
 export interface RecipeInput {
   title: string;
+  categories: string[];
   description?: string;
   servings: number;
   prepMinutes?: number;
@@ -38,4 +40,16 @@ export interface RecipeInput {
   tags?: string[];
   ingredients: Ingredient[];
   steps: string[];
+}
+
+/** `id` is the full 'parent/child' path. */
+export interface Subcategory {
+  id: string;
+  name: string;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  subcategories: Subcategory[];
 }

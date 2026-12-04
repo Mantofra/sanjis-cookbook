@@ -18,15 +18,15 @@ export class LoginPage implements OnInit {
   private _authSrv = inject(AuthService);
   private router = inject(Router);
 
-  public form = this._fb.nonNullable.group({
+  protected form = this._fb.nonNullable.group({
     email: ['', { validators: [Validators.required, Validators.email] }],
     password: ['', { validators: [Validators.required] }],
   });
 
-  public submitting = signal<boolean>(false);
+  protected submitting = signal<boolean>(false);
 
-  public serverError = signal<string | null>(null);
-  public serverDetails = signal<string[]>([]);
+  protected serverError = signal<string | null>(null);
+  protected serverDetails = signal<string[]>([]);
 
   ngOnInit(): void {
     this.form.valueChanges.pipe(takeUntilDestroyed(this._destroyRef)).subscribe(() => {
@@ -35,7 +35,7 @@ export class LoginPage implements OnInit {
     });
   }
 
-  public onSubmit(): void {
+  protected onSubmit(): void {
     if (this.form.valid) {
       this.submitting.set(true);
       const { email, password } = this.form.getRawValue();

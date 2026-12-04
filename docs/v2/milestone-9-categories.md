@@ -80,7 +80,7 @@ export function normalizeCategories(ids: string[]): string[];
 
 Steps:
 
-- [ ] Tests first, in `categories.test.ts`, a `describe('normalizeCategories')` block (plain unit tests, no
+- [x] Tests first, in `categories.test.ts`, a `describe('normalizeCategories')` block (plain unit tests, no
       `request(app)`):
   - `['primi/pasta']` → `['primi', 'primi/pasta']`
   - `['colazione']` → `['colazione']` (a main category alone stays alone)
@@ -88,21 +88,21 @@ Steps:
   - `['dolci/torte', 'antipasti']` → `['antipasti', 'dolci', 'dolci/torte']` (list order, not input order)
   - `['salse/calde', 'bevande/calde']` → `['salse', 'salse/calde', 'bevande', 'bevande/calde']` (same
     suffix, different parents: why the ids are full paths)
-- [ ] Tests first, a `describe('GET /api/categories')` block: no cookie → `200`; `res.body` has length 10;
+- [x] Tests first, a `describe('GET /api/categories')` block: no cookie → `200`; `res.body` has length 10;
       `res.body[0].id` is `'antipasti'`; the `primi` entry's subcategories include
       `{ id: 'primi/pasta', name: 'Pasta' }`; `colazione` has `subcategories: []`. Run `npm test -w server` →
       they fail.
-- [ ] Write `CATEGORIES` by copying the design table carefully (ids **and** names; subcategory ids get the
+- [x] Write `CATEGORIES` by copying the design table carefully (ids **and** names; subcategory ids get the
       `parent/` prefix). Derive `ALL_CATEGORY_IDS` from it with `flatMap`; never type the ids a second
       time.
-- [ ] Write `normalizeCategories`. Hint: a subcategory's parent is the part before the `/`; a `Set` removes
+- [x] Write `normalizeCategories`. Hint: a subcategory's parent is the part before the `/`; a `Set` removes
       duplicates; sort with `ALL_CATEGORY_IDS.indexOf(...)`.
-- [ ] `categories.routes.ts`: `createCategoriesRouter()` with one `GET /` that sends `CATEGORIES`. Mount it
+- [x] `categories.routes.ts`: `createCategoriesRouter()` with one `GET /` that sends `CATEGORIES`. Mount it
       in `app.ts` at `/api/categories`, next to the other routers (Review focus 3).
-- [ ] Run `npm test -w server` → green.
-- [ ] **Check yourself:** Why is this route public when every recipe route uses `requireAuth`? What would
+- [x] Run `npm test -w server` → green.
+- [x] **Check yourself:** Why is this route public when every recipe route uses `requireAuth`? What would
       the test get if you mounted it _after_ the `app.use('/api', …)` 404 handler?
-- [ ] Commit: `feat(server): category list and GET /api/categories`
+- [x] Commit: `feat(server): category list and GET /api/categories`
 
 ### Task 9.2: Recipes require and store categories
 
@@ -120,11 +120,11 @@ schema still applies the inner rules when the field _is_ sent; design Part C _De
 
 Steps:
 
-- [ ] Fix the existing tests first: add `categories: ['primi/pasta']` to `validRecipe` in both
+- [x] Fix the existing tests first: add `categories: ['primi/pasta']` to `validRecipe` in both
       `recipes.test.ts` and `sharing.test.ts`, and `categories: ['colazione']` to the "accepts a recipe
       without the optional fields" body. (They still pass today, because the server ignores the unknown
       field. That's fine.)
-- [ ] Tests first, new cases in `recipes.test.ts`:
+- [x] Tests first, new cases in `recipes.test.ts`:
   - create with `categories: ['primi/pasta']` → `201`, `res.body.categories` is `['primi', 'primi/pasta']`
     **and** a fresh `GET` of the recipe says the same (it's stored, not just returned)
   - create **without** `categories` → `400`, `error.details.categories` exists
@@ -135,18 +135,18 @@ Steps:
   - PATCH `{ title: 'x' }` → categories unchanged (Review focus 2)
   - PATCH `{ categories: [] }` → `400` (Review focus 2)
   - PATCH `{ categories: ['dolci/torte'] }` → `['dolci', 'dolci/torte']` (Review focus 1)
-- [ ] Run `npm test -w server` → the new ones fail.
-- [ ] Model: add the field to the `Recipe` interface and the schema.
-- [ ] Schema: add `categories` to `recipeInputSchema`; add `categories: string[]` to `RecipeDto`.
-- [ ] Service: `createRecipe` saves `normalizeCategories(input.categories)`. `updateRecipe` does the same
+- [x] Run `npm test -w server` → the new ones fail.
+- [x] Model: add the field to the `Recipe` interface and the schema.
+- [x] Schema: add `categories` to `recipeInputSchema`; add `categories: string[]` to `RecipeDto`.
+- [x] Service: `createRecipe` saves `normalizeCategories(input.categories)`. `updateRecipe` does the same
       **only when `categories` was sent** (otherwise you'd overwrite them). While you're there, change
       `updateRecipe`'s `input: object` to the real `RecipeUpdate` type so TypeScript can see
       `input.categories`. `toRecipeDto` returns `categories: doc.categories ?? []`.
-- [ ] Run `npm test -w server` → green.
-- [ ] **Check yourself:** Milestone 10 will find "every Primi recipe" with
+- [x] Run `npm test -w server` → green.
+- [x] **Check yourself:** Milestone 10 will find "every Primi recipe" with
       `recipe.categories.includes('primi')`. Which recipes would it miss if the service trusted the client
       to add parents, and the client forgot? Why is the server the right place for this rule?
-- [ ] Commit: `feat(server): recipes require categories`
+- [x] Commit: `feat(server): recipes require categories`
 
 ### Task 9.3: Categories on the client: service and helpers
 
@@ -186,7 +186,7 @@ label(id: string): string;      // categoryLabel(this.categories(), id)
 
 Steps:
 
-- [ ] Tests first, `categories.spec.ts`, with a small hand-written `Category[]` fixture (two or three
+- [x] Tests first, `categories.spec.ts`, with a small hand-written `Category[]` fixture (two or three
       categories are enough, e.g. Primi with Pasta, Bevande with Calde, Colazione):
   - `mostSpecific`: the two examples above; `[]` → `[]`; two branches
     `['primi', 'primi/pasta', 'bevande']` → `['primi/pasta', 'bevande']`
@@ -196,17 +196,17 @@ Steps:
     input array is unchanged afterwards
   - `categoryLabel`: main, subcategory, unknown id, empty list
   - Run `npm test -w client` → they fail.
-- [ ] Write the three functions. Hint: "is `x` a sub of `main`?" is `x.startsWith(main + '/')`.
-- [ ] `models.ts`: add `Category`, and `categories: string[]` to `Recipe` and `RecipeInput`.
-- [ ] `CategoriesService` (same `@Service()` style as `RecipesService`): fetch `GET /api/categories` once,
+- [x] Write the three functions. Hint: "is `x` a sub of `main`?" is `x.startsWith(main + '/')`.
+- [x] `models.ts`: add `Category`, and `categories: string[]` to `Recipe` and `RecipeInput`.
+- [x] `CategoriesService` (same `@Service()` style as `RecipesService`): fetch `GET /api/categories` once,
       the first time the service is created, into a private `signal<Category[]>([])` exposed read-only.
       If the request fails, keep `[]`. Labels then fall back to ids, and nothing breaks.
-- [ ] `ngsw-config.json`: add `"/api/categories"` to the `api-read` dataGroup's `urls`.
-- [ ] Run `npm test -w client` → green. (`npm run build -w client` too: a wrong field type in `models.ts`
+- [x] `ngsw-config.json`: add `"/api/categories"` to the `api-read` dataGroup's `urls`.
+- [x] Run `npm test -w client` → green. (`npm run build -w client` too: a wrong field type in `models.ts`
       shows up as compile errors in the pages.)
-- [ ] **Check yourself:** Offline, with `/api/categories` **not** in `ngsw-config.json`, what would a recipe
+- [x] **Check yourself:** Offline, with `/api/categories` **not** in `ngsw-config.json`, what would a recipe
       card show where the chips are? Why is that better than a crash, and why still not good enough?
-- [ ] Commit: `feat(client): category helpers and service`
+- [x] Commit: `feat(client): category helpers and service`
 
 ### Task 9.4: The category picker in the form
 
@@ -220,30 +220,30 @@ collapsible box with no JavaScript).
 **Interfaces — consumes:** `CategoriesService.categories()`, `toggleCategory` (9.3). **Produces:** the form
 sends `categories` in every create and edit request.
 
-- [ ] Add `categories: this._fb.nonNullable.control<string[]>([], Validators.required)` to the form. In
+- [x] Add `categories: this._fb.nonNullable.control<string[]>([], Validators.required)` to the form. In
       `_fillForm`, set it from `recipe.categories ?? []` (an old dev recipe has none → the user must pick
       one before saving). `_toRecipeInput` sends it as-is.
-- [ ] Template: a "Categorie" section after the tags field. One `<details>` per main category; inside, a
+- [x] Template: a "Categorie" section after the tags field. One `<details>` per main category; inside, a
       checkbox for the main category itself, then one per subcategory (Colazione has only its own). Each
       checkbox: `[checked]="…includes(id)"` and `(change)` → `toggleCategory(...)` →
       `setValue(...)` + `markAsTouched()`.
-- [ ] Start-open groups (Review focus 5): compute **once** which groups contain a ticked id, right after
+- [x] Start-open groups (Review focus 5): compute **once** which groups contain a ticked id, right after
       `_fillForm` (and none for a new recipe), and bind `[open]` to that saved value, not to a live
       `computed` over the selection.
-- [ ] Errors under the section, same style as the other fields: when touched and empty,
+- [x] Errors under the section, same style as the other fields: when touched and empty,
       `"Scegli almeno una categoria."`; and `serverDetails()['categories']` like every other field.
-- [ ] The "Salva" button is disabled while the form is invalid, and the picker is only "touched" once a box
+- [x] The "Salva" button is disabled while the form is invalid, and the picker is only "touched" once a box
       is clicked. So a user who fills in everything else sees a grey button and no reason why. Pick a way
       to show the message in that case too (e.g. show it whenever the selection is empty, or as soon as
       the title is touched); your call, as long as the reason is visible.
-- [ ] **Verify:** `npm run dev`. New recipe, every other field filled in → "Salva" is grey and the
+- [x] **Verify:** `npm run dev`. New recipe, every other field filled in → "Salva" is grey and the
       categories message says why. Tick "Pasta" →
       "Primi piatti" ticks too. Untick "Primi piatti" → Pasta unticks. Save, edit again → the Primi group
       starts open with both ticked, the others closed. Untick everything in it → the group stays open. On a
       phone-width window (DevTools device mode) the list is usable with a thumb.
-- [ ] **Check yourself:** Why one control holding a `string[]` instead of a `FormGroup` of ~50 boolean
+- [x] **Check yourself:** Why one control holding a `string[]` instead of a `FormGroup` of ~50 boolean
       checkboxes? What would `_toRecipeInput` have to do with the boolean version?
-- [ ] Commit: `feat(client): category picker in the recipe form`
+- [x] Commit: `feat(client): category picker in the recipe form`
 
 ### Task 9.5: Chips on cards and the detail page, then ship
 
@@ -252,18 +252,18 @@ sends `categories` in every create and edit request.
 
 **Interfaces — consumes:** `mostSpecific` (9.3), `CategoriesService.label` (9.3).
 
-- [ ] On each card and on the detail page, show `mostSpecific(recipe.categories)` as chips, each with
+- [x] On each card and on the detail page, show `mostSpecific(recipe.categories)` as chips, each with
       `label(id)`. Put them near the existing tags but styled differently (Review focus 6: a reader must tell
       a category from a free-text tag at a glance). No categories → no chip row at all, not an empty one.
-- [ ] **Verify (Review focus 6):** recipes with `primi/pasta`, with only `colazione`, with two branches
+- [x] **Verify (Review focus 6):** recipes with `primi/pasta`, with only `colazione`, with two branches
       (`dolci/torte` + `dolci/cioccolato`, which is two chips, both "Dolci e dessert · …"), and a shared
       recipe seen by the friend (same chips).
-- [ ] **Verify offline (Review focus 7):** production build (`npm run build`, then `npm start`, then
+- [x] **Verify offline (Review focus 7):** production build (`npm run build`, then `npm start`, then
       `http://localhost:3000`, as in milestone 7), open the list and a recipe online, DevTools → Offline, reload → chips still show names,
       not ids.
 - [ ] **Check yourself:** Why "Bevande · Calde" instead of just "Calde"? Find two other subcategory names in
       the list that would be confusing alone.
-- [ ] Commit: `feat(client): category chips`
+- [x] Commit: `feat(client): category chips`
 - [ ] **Ship it:** lint/format/test/build, PR, CI green, merge, wait for Render. On the phone, after the app
       updates (two restarts, milestone 7's update behaviour), create a recipe with a category and see its
       chip. 🎉

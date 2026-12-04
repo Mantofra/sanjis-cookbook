@@ -43,6 +43,8 @@
             }
 
             <div class="card__foot">
+              <app-category-chips [ids]="recipe.categories" />
+
               @if (recipe.tags.length) {
                 <ul class="tags">
                   @for (tag of recipe.tags; track tag) {
