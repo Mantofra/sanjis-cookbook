@@ -89,6 +89,49 @@
         </div>
       </div>
 
+      <fieldset class="sheet group">
+        <legend class="group__title">Categorie</legend>
+
+        @for (category of categories(); track category.id) {
+          <details class="category" [open]="openGroups().has(category.id)">
+            <summary class="category__summary">{{ category.name }}</summary>
+
+            <label class="category__option category__option--main">
+              <input
+                type="checkbox"
+                [checked]="form.controls.categories.value.includes(category.id)"
+                (change)="onCategoryChange(category.id, $event)"
+              />
+              {{ category.name }}
+            </label>
+
+            @for (sub of category.subcategories; track sub.id) {
+              <label class="category__option">
+                <input
+                  type="checkbox"
+                  [checked]="form.controls.categories.value.includes(sub.id)"
+                  (change)="onCategoryChange(sub.id, $event)"
+                />
+                {{ sub.name }}
+              </label>
+            }
+          </details>
+        } @empty {
+          <p class="field__hint">Caricamento categorie…</p>
+        }
+
+        <!-- Shown once the picker or the title is touched, so a grey "Salva" always has a visible reason. -->
+        @if (
+          form.controls.categories.hasError('required') &&
+          (form.controls.categories.touched || form.controls.title.touched)
+        ) {
+          <p class="field__error">Scegli almeno una categoria.</p>
+        }
+        @for (msg of serverDetails()['categories']; track msg) {
+          <p class="field__error">{{ msg }}</p>
+        }
+      </fieldset>
+
       <fieldset class="sheet group" formArrayName="ingredients">
         <legend class="group__title">Ingredienti</legend>
 

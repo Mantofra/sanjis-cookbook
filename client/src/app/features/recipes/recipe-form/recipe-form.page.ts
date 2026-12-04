@@ -5,6 +5,8 @@ import { Router, RouterModule } from '@angular/router';
 import { RecipesService } from '../recipes.service';
 import { Ingredient, Recipe, RecipeInput } from '../../../core/models';
 import { errorMessage } from '../../../shared/error-message';
+import { CategoriesService } from '../categories/categories.service';
+import { toggleCategory } from '../categories/categories';
 
 @Component({
   imports: [ReactiveFormsModule, RouterModule],
@@ -14,9 +16,12 @@ import { errorMessage } from '../../../shared/error-message';
 })
 export class RecipeFormPage implements OnInit {
   private _recipesSrv = inject(RecipesService);
+  private _categoriesSrv = inject(CategoriesService);
   private _router = inject(Router);
   private _fb = inject(FormBuilder);
 
+  categories = this._categoriesSrv.categories;
+  openGroups = signal<Set<string>>(new Set());
   serverError = signal<string | null>(null);
   serverDetails = signal<Record<string, string[]>>({});
   submitting = signal(false);
@@ -77,12 +82,15 @@ export class RecipeFormPage implements OnInit {
 
     this.form.patchValue({
       title: recipe.title,
+      categories: recipe.categories ?? [],
       description: recipe.description ?? '',
       servings: recipe.servings,
       prepMinutes: recipe.prepMinutes ?? null,
       cookMinutes: recipe.cookMinutes ?? null,
       tags: recipe.tags.join(', '),
     });
+
+    this.openGroups.set(new Set((recipe.categories ?? []).map((id) => id.split('/')[0])));
   }
 
   private _newIngredient(ing?: Ingredient) {
@@ -100,14 +108,24 @@ export class RecipeFormPage implements OnInit {
   addIngredient(): void {
     this.ingredients.push(this._newIngredient());
   }
+
   removeIngredient(i: number): void {
     this.ingredients.removeAt(i);
   }
+
   addStep(): void {
     this.steps.push(this._newStep());
   }
+
   removeStep(i: number) {
     this.steps.removeAt(i);
+  }
+
+  onCategoryChange(id: string, event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    const control = this.form.controls.categories;
+    control.setValue(toggleCategory(control.value, id, checked));
+    control.markAsTouched();
   }
 
   // Empty optional fields are omitted, never sent as "" / null / 0.

@@ -220,30 +220,30 @@ collapsible box with no JavaScript).
 **Interfaces — consumes:** `CategoriesService.categories()`, `toggleCategory` (9.3). **Produces:** the form
 sends `categories` in every create and edit request.
 
-- [ ] Add `categories: this._fb.nonNullable.control<string[]>([], Validators.required)` to the form. In
+- [x] Add `categories: this._fb.nonNullable.control<string[]>([], Validators.required)` to the form. In
       `_fillForm`, set it from `recipe.categories ?? []` (an old dev recipe has none → the user must pick
       one before saving). `_toRecipeInput` sends it as-is.
-- [ ] Template: a "Categorie" section after the tags field. One `<details>` per main category; inside, a
+- [x] Template: a "Categorie" section after the tags field. One `<details>` per main category; inside, a
       checkbox for the main category itself, then one per subcategory (Colazione has only its own). Each
       checkbox: `[checked]="…includes(id)"` and `(change)` → `toggleCategory(...)` →
       `setValue(...)` + `markAsTouched()`.
-- [ ] Start-open groups (Review focus 5): compute **once** which groups contain a ticked id, right after
+- [x] Start-open groups (Review focus 5): compute **once** which groups contain a ticked id, right after
       `_fillForm` (and none for a new recipe), and bind `[open]` to that saved value, not to a live
       `computed` over the selection.
-- [ ] Errors under the section, same style as the other fields: when touched and empty,
+- [x] Errors under the section, same style as the other fields: when touched and empty,
       `"Scegli almeno una categoria."`; and `serverDetails()['categories']` like every other field.
-- [ ] The "Salva" button is disabled while the form is invalid, and the picker is only "touched" once a box
+- [x] The "Salva" button is disabled while the form is invalid, and the picker is only "touched" once a box
       is clicked. So a user who fills in everything else sees a grey button and no reason why. Pick a way
       to show the message in that case too (e.g. show it whenever the selection is empty, or as soon as
       the title is touched); your call, as long as the reason is visible.
-- [ ] **Verify:** `npm run dev`. New recipe, every other field filled in → "Salva" is grey and the
+- [x] **Verify:** `npm run dev`. New recipe, every other field filled in → "Salva" is grey and the
       categories message says why. Tick "Pasta" →
       "Primi piatti" ticks too. Untick "Primi piatti" → Pasta unticks. Save, edit again → the Primi group
       starts open with both ticked, the others closed. Untick everything in it → the group stays open. On a
       phone-width window (DevTools device mode) the list is usable with a thumb.
-- [ ] **Check yourself:** Why one control holding a `string[]` instead of a `FormGroup` of ~50 boolean
+- [x] **Check yourself:** Why one control holding a `string[]` instead of a `FormGroup` of ~50 boolean
       checkboxes? What would `_toRecipeInput` have to do with the boolean version?
-- [ ] Commit: `feat(client): category picker in the recipe form`
+- [x] Commit: `feat(client): category picker in the recipe form`
 
 ### Task 9.5: Chips on cards and the detail page, then ship
 
