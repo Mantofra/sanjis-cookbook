@@ -92,40 +92,70 @@
       <fieldset class="sheet group">
         <legend class="group__title">Categorie</legend>
 
-        @for (category of categories(); track category.id) {
-          <details class="category" [open]="openGroups().has(category.id)">
-            <summary class="category__summary">{{ category.name }}</summary>
+        <div class="category-list">
+          @for (category of categories(); track category.id) {
+            @if (category.subcategories.length) {
+              <details class="category" [open]="openGroups().has(category.id)">
+                <summary class="category__head">
+                  <span class="category__chevron" aria-hidden="true"></span>
+                  <span class="category__name">{{ category.name }}</span>
+                  @if (isPicked(category.id)) {
+                    <span class="category__picked">
+                      {{ pickedSubNames(category).join(', ') }}
+                      <span class="category__tick" aria-hidden="true">✓</span>
+                      <span class="visually-hidden">(scelta)</span>
+                    </span>
+                  }
+                </summary>
 
-            <label class="category__option category__option--main">
-              <input
-                type="checkbox"
-                [checked]="form.controls.categories.value.includes(category.id)"
-                (change)="onCategoryChange(category.id, $event)"
-              />
-              {{ category.name }}
-            </label>
+                <div class="category__options">
+                  <label class="pick pick--main">
+                    <input
+                      class="pick__input"
+                      type="checkbox"
+                      [checked]="isPicked(category.id)"
+                      (change)="onCategoryChange(category.id, $event)"
+                    />
+                    <span class="pick__face">{{ category.name }}</span>
+                  </label>
 
-            @for (sub of category.subcategories; track sub.id) {
-              <label class="category__option">
+                  @for (sub of category.subcategories; track sub.id) {
+                    <label class="pick">
+                      <input
+                        class="pick__input"
+                        type="checkbox"
+                        [checked]="isPicked(sub.id)"
+                        (change)="onCategoryChange(sub.id, $event)"
+                      />
+                      <span class="pick__face">{{ sub.name }}</span>
+                    </label>
+                  }
+                </div>
+              </details>
+            } @else {
+              <!-- No subcategories: nothing to open, the row itself is the checkbox. -->
+              <label class="category category__head category__head--solo">
                 <input
+                  class="pick__input"
                   type="checkbox"
-                  [checked]="form.controls.categories.value.includes(sub.id)"
-                  (change)="onCategoryChange(sub.id, $event)"
+                  [checked]="isPicked(category.id)"
+                  (change)="onCategoryChange(category.id, $event)"
                 />
-                {{ sub.name }}
+                <span class="category__box" aria-hidden="true"></span>
+                <span class="category__name">{{ category.name }}</span>
               </label>
             }
-          </details>
-        } @empty {
-          @if (categoriesStatus() === 'failed') {
-            <p class="field__error">
-              Impossibile caricare le categorie. Controlla la connessione e riprova.
-            </p>
-            <button type="button" class="btn" (click)="onRetryCategories()">Riprova</button>
-          } @else {
-            <p class="field__hint">Caricamento categorie…</p>
+          } @empty {
+            @if (categoriesStatus() === 'failed') {
+              <p class="field__error">
+                Impossibile caricare le categorie. Controlla la connessione e riprova.
+              </p>
+              <button type="button" class="btn" (click)="onRetryCategories()">Riprova</button>
+            } @else {
+              <p class="field__hint">Caricamento categorie…</p>
+            }
           }
-        }
+        </div>
 
         <!-- Shown once the picker or the title is touched, so a grey "Salva" always has a visible reason. -->
         @if (

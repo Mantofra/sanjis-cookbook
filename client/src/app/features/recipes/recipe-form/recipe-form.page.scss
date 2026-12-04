@@ -72,6 +72,210 @@
   }
 }
 
+.category-list {
+  margin: -0.5rem -0.25rem 1rem;
+}
+
+// Category picker: one row per main category, rows split by the same --line the inputs use.
+// A closed row still says what's chosen inside it; an open row shows its options as pills.
+.category {
+  display: block;
+
+  & + & {
+    border-top: 2px solid var(--line);
+  }
+
+  &__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: calc(var(--tap) + 0.5rem);
+    padding: 0.35rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      &:hover .category__name {
+        color: var(--paprika);
+      }
+    }
+  }
+
+  // The <summary> is the focus target; keep the ring off the row edges.
+  summary.category__head:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--radius-sm);
+  }
+
+  &__chevron,
+  &__box {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--surface);
+    transition:
+      transform 0.2s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  // A "+" in a circle (two gradient bars) that turns into a filled "−" when the group is open.
+  &__chevron {
+    background:
+      linear-gradient(var(--ink), var(--ink)) center / 0.6rem 2px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center / 2px 0.6rem no-repeat,
+      var(--surface);
+  }
+
+  &[open] > .category__head .category__chevron {
+    background:
+      linear-gradient(var(--surface), var(--surface)) center / 0.6rem 2px no-repeat,
+      var(--ink);
+    transform: rotate(180deg);
+  }
+
+  // Square box for a category with no subcategories: it is a plain checkbox.
+  &__box {
+    border-radius: 6px;
+  }
+
+  .pick__input:checked ~ &__box {
+    border-color: var(--ink);
+    background: var(--saffron)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%232a1711' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+
+  .pick__input:focus-visible ~ &__box {
+    outline: 3px solid var(--saffron);
+    outline-offset: 2px;
+  }
+
+  &__name {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    transition: color 0.15s var(--ease);
+  }
+
+  &__picked {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 45%;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__tick {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--saffron);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+    line-height: 1.5rem;
+    text-align: center;
+  }
+
+  &__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.25rem 0.25rem 1.1rem 2.5rem;
+
+    @media (max-width: 559px) {
+      padding-left: 0.25rem;
+    }
+  }
+}
+
+// One option. The real checkbox stays in the DOM (keyboard, screen readers); the face is what you see.
+.pick {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__face {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.95rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition:
+      border-color 0.15s var(--ease),
+      background-color 0.15s var(--ease);
+  }
+
+  @media (hover: hover) {
+    &:hover &__face {
+      border-color: var(--ink);
+    }
+  }
+
+  &__input:focus-visible + &__face {
+    outline: 3px solid var(--saffron);
+    outline-offset: 2px;
+  }
+
+  &__input:checked + &__face {
+    border-color: var(--ink);
+    background: var(--saffron-soft);
+
+    &::before {
+      content: '✓';
+      font-weight: 800;
+    }
+  }
+
+  // The main category itself: "this recipe is a Primo, no more specific than that".
+  // Set apart from its subcategories by weight and a short rule.
+  &--main {
+    margin-right: 0.5rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.5rem;
+      right: -0.55rem;
+      bottom: 0.5rem;
+      border-right: 2px solid var(--line);
+    }
+
+    .pick__face {
+      font-weight: 800;
+    }
+  }
+}
+
 .row {
   display: grid;
   align-items: start;
