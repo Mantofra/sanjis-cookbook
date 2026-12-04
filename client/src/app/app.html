@@ -7,7 +7,7 @@
       </a>
     </h1>
 
-    @if (auth.currentUser(); as user) {
+    @if (authSrv.currentUser(); as user) {
       <div class="masthead__user">
         <span class="masthead__name">{{ user.displayName }}</span>
         <button type="button" class="masthead__logout" (click)="onLogout()">Esci</button>

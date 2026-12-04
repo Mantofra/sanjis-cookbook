@@ -30,15 +30,7 @@
           <p class="hero__description">{{ recipe.description }}</p>
         }
 
-        @if (categoryChips(recipe); as ids) {
-          @if (ids.length) {
-            <ul class="categories hero__categories" aria-label="Categorie">
-              @for (id of ids; track id) {
-                <li class="category">{{ categoriesService.label(id) }}</li>
-              }
-            </ul>
-          }
-        }
+        <app-category-chips class="hero__categories" [ids]="recipe.categories" />
 
         @if (recipe.tags.length) {
           <ul class="tags hero__tags">

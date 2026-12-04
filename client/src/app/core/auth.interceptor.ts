@@ -5,7 +5,7 @@ import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const authService = inject(AuthService);
+  const authSrv = inject(AuthService);
   const router = inject(Router);
 
   return next(req).pipe(
@@ -15,7 +15,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         err.status === 401 &&
         !req.url.startsWith('/api/auth/')
       ) {
-        authService.clearUser();
+        authSrv.clearUser();
         router.navigate(['/login']);
       }
       return throwError(() => err);

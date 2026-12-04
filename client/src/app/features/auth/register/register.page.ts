@@ -15,7 +15,7 @@ import { errorMessage } from '../../../shared/error-message';
 export class RegisterPage implements OnInit {
   private _fb = inject(FormBuilder);
   private _destroyRef = inject(DestroyRef);
-  private _authService = inject(AuthService);
+  private _authSrv = inject(AuthService);
   private router = inject(Router);
 
   protected form = this._fb.nonNullable.group({
@@ -40,7 +40,7 @@ export class RegisterPage implements OnInit {
     if (this.form.valid) {
       this.submitting.set(true);
       const { email, password, displayName } = this.form.getRawValue();
-      this._authService.register(email, password, displayName).subscribe({
+      this._authSrv.register(email, password, displayName).subscribe({
         next: () => this.router.navigateByUrl('/recipes'),
         error: (err: HttpErrorResponse) => {
           this.submitting.set(false);

@@ -163,7 +163,7 @@ import { errorMessage } from '../../shared/error-message';
   `,
 })
 export class SharePanel {
-  private _recipesService = inject(RecipesService);
+  private _recipesSrv = inject(RecipesService);
 
   recipe = input.required<Recipe>();
   /** Emits the updated recipe after a successful share/unshare. */
@@ -189,14 +189,14 @@ export class SharePanel {
   protected onShare(): void {
     if (this.email.invalid || this.busy()) return;
 
-    this._run(this._recipesService.share(this.recipe().id, this.email.value.trim()), () =>
+    this._run(this._recipesSrv.share(this.recipe().id, this.email.value.trim()), () =>
       this.email.reset(),
     );
   }
 
   protected onUnshare(userId: string): void {
     if (this.busy()) return;
-    this._run(this._recipesService.unshare(this.recipe().id, userId));
+    this._run(this._recipesSrv.unshare(this.recipe().id, userId));
   }
 
   private _run(request: Observable<Recipe>, onSuccess: () => void = () => undefined): void {

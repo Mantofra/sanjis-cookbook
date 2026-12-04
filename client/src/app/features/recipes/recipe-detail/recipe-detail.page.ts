@@ -4,21 +4,19 @@ import { Router, RouterLink } from '@angular/router';
 import { Recipe } from '../../../core/models';
 import { QuantityPipe } from '../../../shared/quantity.pipe';
 import { RecipesService } from '../recipes.service';
-import { mostSpecific } from '../categories/categories';
-import { CategoriesService } from '../categories/categories.service';
+import { CategoryChips } from '../categories/category-chips';
 import { scaleIngredients } from '../scaling/scaling';
 import { SharePanel } from '../share-panel';
 import { errorMessage } from '../../../shared/error-message';
 
 @Component({
-  imports: [RouterLink, QuantityPipe, SharePanel],
+  imports: [CategoryChips, RouterLink, QuantityPipe, SharePanel],
   selector: 'app-recipe-detail',
   styleUrl: './recipe-detail.page.scss',
   templateUrl: './recipe-detail.page.html',
 })
 export class RecipeDetailPage implements OnInit {
-  private _recipesService = inject(RecipesService);
-  protected categoriesService = inject(CategoriesService);
+  private _recipesSrv = inject(RecipesService);
   private _router = inject(Router);
 
   // Bound from the `:id` route param via withComponentInputBinding()
@@ -36,11 +34,6 @@ export class RecipeDetailPage implements OnInit {
     return scaleIngredients(recipe.ingredients, recipe.servings, this.chosenServings());
   });
 
-  protected categoryChips(recipe: Recipe): string[] {
-    // A response cached offline before categories existed has no field at all.
-    return mostSpecific(recipe.categories ?? []);
-  }
-
   ngOnInit(): void {
     this._getRecipe();
   }
@@ -55,7 +48,7 @@ export class RecipeDetailPage implements OnInit {
     if (!recipe || !confirm(`Eliminare "${recipe.title}"? Non potrai annullare.`)) return;
 
     this.deleting.set(true);
-    this._recipesService.remove(recipe.id).subscribe({
+    this._recipesSrv.remove(recipe.id).subscribe({
       next: () => this._router.navigateByUrl('/recipes'),
       error: (err: HttpErrorResponse) => {
         this.deleting.set(false);
@@ -65,7 +58,7 @@ export class RecipeDetailPage implements OnInit {
   }
 
   private _getRecipe(): void {
-    this._recipesService.get(this.id()).subscribe({
+    this._recipesSrv.get(this.id()).subscribe({
       next: (recipe) => {
         this.loading.set(false);
         this.recipe.set(recipe);

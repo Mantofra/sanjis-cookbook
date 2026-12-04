@@ -15,12 +15,13 @@ import { parentOf, toggleCategory } from '../categories/categories';
   templateUrl: './recipe-form.page.html',
 })
 export class RecipeFormPage implements OnInit {
-  private _recipesService = inject(RecipesService);
-  private _categoriesService = inject(CategoriesService);
+  private _recipesSrv = inject(RecipesService);
+  private _categoriesSrv = inject(CategoriesService);
   private _router = inject(Router);
   private _fb = inject(FormBuilder);
 
-  protected categories = this._categoriesService.categories;
+  protected categories = this._categoriesSrv.categories;
+  protected categoriesStatus = this._categoriesSrv.status;
   protected openGroups = signal<Set<string>>(new Set());
   protected serverError = signal<string | null>(null);
   protected serverDetails = signal<Record<string, string[]>>({});
@@ -57,7 +58,7 @@ export class RecipeFormPage implements OnInit {
     if (!id) return;
 
     this.loading.set(true);
-    this._recipesService.get(id).subscribe({
+    this._recipesSrv.get(id).subscribe({
       next: (recipe) => {
         // GET also returns recipes shared with us, but only the owner may edit them.
         if (!recipe.isOwner) {
@@ -121,6 +122,10 @@ export class RecipeFormPage implements OnInit {
     this.steps.removeAt(i);
   }
 
+  protected onRetryCategories(): void {
+    this._categoriesSrv.load();
+  }
+
   protected onCategoryChange(id: string, event: Event): void {
     const checked = (event.target as HTMLInputElement).checked;
     const control = this.form.controls.categories;
@@ -160,9 +165,7 @@ export class RecipeFormPage implements OnInit {
 
     const payload = this._toRecipeInput();
     const id = this.id();
-    const req$ = id
-      ? this._recipesService.update(id, payload)
-      : this._recipesService.create(payload);
+    const req$ = id ? this._recipesSrv.update(id, payload) : this._recipesSrv.create(payload);
 
     req$.subscribe({
       next: (recipe) => this._router.navigate(['/recipes', recipe.id]),

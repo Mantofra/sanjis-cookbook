@@ -117,7 +117,14 @@
             }
           </details>
         } @empty {
-          <p class="field__hint">Caricamento categorie…</p>
+          @if (categoriesStatus() === 'failed') {
+            <p class="field__error">
+              Impossibile caricare le categorie. Controlla la connessione e riprova.
+            </p>
+            <button type="button" class="btn" (click)="onRetryCategories()">Riprova</button>
+          } @else {
+            <p class="field__hint">Caricamento categorie…</p>
+          }
         }
 
         <!-- Shown once the picker or the title is touched, so a grey "Salva" always has a visible reason. -->
